@@ -1,9 +1,12 @@
 ---
-import lily from '../../art/raw/lily.txt?raw';
+import vine from '../../art/raw/vine.txt?raw';
+import art from '../../art/art.json';
+const cols = Math.max(art.flourish.cols, art.vine.cols);
+const rows = Math.max(art.flourish.rows, art.vine.rows);
 ---
-<div class="garden" data-garden>
-    <canvas role="img" aria-label="An animated lily drawn in text characters"></canvas>
-    <pre class="ascii garden-fallback" aria-hidden="true">{lily}</pre>
+<div class="garden" data-garden style={`--art-aspect: ${cols} / ${rows * 2}`}>
+    <canvas role="img" aria-label="An animated flowering vine drawn in braille dots"></canvas>
+    <pre class="braille garden-fallback" aria-hidden="true">{vine}</pre>
     <button class="garden-replay" type="button" hidden>↻ replay</button>
 </div>
 
@@ -14,7 +17,7 @@ import lily from '../../art/raw/lily.txt?raw';
 </script>
 
 <style>
-    .garden { position: relative; width: 100%; aspect-ratio: 160 / 158; }
+    .garden { position: relative; width: 100%; aspect-ratio: var(--art-aspect); }
     canvas {
         position: absolute; inset: 0; width: 100%; height: 100%;
         opacity: 0;
@@ -27,7 +30,7 @@ import lily from '../../art/raw/lily.txt?raw';
     .garden-fallback {
         position: absolute; inset: auto 0 0 0;
         margin: 0;
-        font-size: clamp(3px, 0.55vw, 6px);
+        font-size: clamp(4px, 0.7vw, 8px);
         color: var(--ink);
         overflow: hidden;
     }

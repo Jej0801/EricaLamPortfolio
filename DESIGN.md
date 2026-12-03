@@ -24,6 +24,7 @@ The site combines this Floral ASCII spec with the earlier **Specimen Binder** ka
 - A pearl cursor dot, and a few hand-drawn doodles (bow, star, sparkle) that draw themselves on. These relax §1's "no mascots / curated glyphs only" rule on purpose.
 - Tags alternate sage and blush; heading ✿ marks are sage, the tinted last word stays pink.
 - Fonts stay Geist + Geist Mono only.
+- The hero now **ends on the vine** (frame 2): flourish grows → morphs into the vine → the vine blooms in pink and green and idles. The lily step is dropped; intro is ~6.5 s. The vine was redrawn as a landscape piece (120×50: curls on the left, three blossom clusters along the top, a leafy runner along the bottom) and the flourish squashed to 60×52 so both share one box. The lily remains as the contact-section backdrop.
 
 ## 1. Overview & creative direction
 The site is built around one hero piece: three floral drawings made of text characters (a braille-dot flourish, a braille-dot vine with blossoms, and a dense @-glyph lily) that draw themselves in, breathe, and morph into each other. Everything else borrows from that piece: dot textures, hairline vines, and type that feels typed.

@@ -1,13 +1,12 @@
 // The text garden (DESIGN.md §4): flourish grows → morphs into the vine → gathers into the lily →
 // blooms → breathes. One canvas, glyph atlas, 30fps idle, paused off-screen.
 import { loadPiece, makeLayout, positions, TONE } from './art';
-import { pairByOrder, gather, curve } from './morph';
+import { pairByOrder, curve } from './morph';
 import { T, TEXT_AT, appear, bloomWeight, clamp01, easePetal } from './timeline';
 import { IdleLife, breatheScale, petalDy, driftState } from './idle';
 import { Wind } from './wind';
 import { Renderer, TONE_KEY, type ColorKey } from './renderer';
 
-const AT = 64;           // '@'
 const SPARK = 0x2727;    // ✧
 const FLOWER = 0x273f;   // ✿
 
@@ -21,21 +20,20 @@ export function reducedMotion() {
 export async function mountGarden(root: HTMLElement) {
     const canvas = root.querySelector('canvas')!;
     const replay = root.querySelector<HTMLButtonElement>('.garden-replay');
-    const F = loadPiece('flourish'), V = loadPiece('vine'), Lp = loadPiece('lily');
-    const maxCols = Math.max(F.cols, V.cols, Lp.cols), maxRows = Math.max(F.rows, V.rows, Lp.rows);
-    const maxN = Math.max(F.n, V.n, Lp.n);
+    const F = loadPiece('flourish'), V = loadPiece('vine');
+    const maxCols = Math.max(F.cols, V.cols), maxRows = Math.max(F.rows, V.rows);
+    const maxN = Math.max(F.n, V.n);
     const m1 = pairByOrder(F, V);
-    const m2 = gather(V, Lp);
     const seedOf = (p: { n: number; order: Float32Array }) => { let s = 0; for (let i = 1; i < p.n; i++) if (p.order[i] < p.order[s]) s = i; return s; };
-    const f0 = seedOf(F), l0 = seedOf(Lp);
+    const f0 = seedOf(F), v0 = seedOf(V);
     const petals: number[] = [];
-    for (let i = 0; i < Lp.n; i++) if (Lp.tone[i] >= TONE.petal) petals.push(i);
+    for (let i = 0; i < V.n; i++) if (V.tone[i] >= TONE.petal) petals.push(i);
 
     const r = new Renderer(canvas);
     const life = new IdleLife(petals);
     const wind = new Wind(maxN);
     const bx = new Float32Array(maxN), by = new Float32Array(maxN); // base positions this frame
-    let fp: Pos, vp: Pos, lp: Pos;
+    let fp: Pos, vp: Pos;
     let vCluster = new Int16Array(V.n).fill(-1);
     let clusters: [number, number][] = [];
 
@@ -43,7 +41,7 @@ export async function mountGarden(root: HTMLElement) {
         const rect = canvas.getBoundingClientRect();
         if (!rect.width) return false;
         r.setLayout(makeLayout(rect.width, rect.height, maxCols, maxRows));
-        fp = positions(F, r.L); vp = positions(V, r.L); lp = positions(Lp, r.L);
+        fp = positions(F, r.L); vp = positions(V, r.L);
         // the vine's three blossoms: group centre glyphs by column gaps, then attach petals to the nearest
         const centres = Array.from({ length: V.n }, (_, i) => i).filter((i) => V.tone[i] === TONE.center).sort((a, b) => V.col[a] - V.col[b]);
         const groups: number[][] = [];
@@ -69,7 +67,7 @@ export async function mountGarden(root: HTMLElement) {
     let phase = '';
     function frame(t: number, now: number, dt: number, idleSince: number, live: boolean) {
         r.clear();
-        const ph = t < T.morph ? 'grow' : t < T.gather ? 'morph' : 'lily';
+        const ph = t < T.morph ? 'grow' : 'vine';
         if (ph !== phase) { wind.resize(maxN); phase = ph; }
 
         if (ph === 'grow') {
@@ -89,72 +87,48 @@ export async function mountGarden(root: HTMLElement) {
             return;
         }
 
-        if (ph === 'morph') {
-            const pulse = t >= T.vineHold ? 1 + 0.06 * Math.sin((Math.PI * Math.min(1, (t - T.vineHold) / T.vineHoldDur))) : 1;
-            for (let j = 0; j < V.n; j++) {
-                const s = m1.from[j];
-                const e = easePetal(clamp01((t - T.morph - V.order[j] * T.morphStagger) / (T.morphDur - T.morphStagger)));
-                let [x, y] = curve(fp.x[s], fp.y[s], vp.x[j], vp.y[j], e);
-                const c = vCluster[j];
-                if (pulse !== 1 && c >= 0) { x = clusters[c][0] + (x - clusters[c][0]) * pulse; y = clusters[c][1] + (y - clusters[c][1]) * pulse; }
-                bx[j] = x; by[j] = y;
+        // morph into the vine, then bloom and idle on it
+        const idle = t >= T.idle;
+        const s = idle ? breatheScale(now - idleSince) : 1;
+        const pulse = t >= T.bloom && t < T.bloom + T.pulseDur ? 1 + 0.06 * Math.sin((Math.PI * (t - T.bloom)) / T.pulseDur) : 1;
+        const ox = vp.x[v0], oy = vp.y[v0];
+        for (let j = 0; j < V.n; j++) {
+            const src = m1.from[j];
+            const e = easePetal(clamp01((t - T.morph - V.order[j] * T.morphStagger) / (T.morphDur - T.morphStagger)));
+            let [x, y] = e < 1 ? curve(fp.x[src], fp.y[src], vp.x[j], vp.y[j], e) : [vp.x[j], vp.y[j]];
+            const c = vCluster[j];
+            if (pulse !== 1 && c >= 0) { x = clusters[c][0] + (x - clusters[c][0]) * pulse; y = clusters[c][1] + (y - clusters[c][1]) * pulse; }
+            if (idle) {
+                x = ox + (x - ox) * s; y = oy + (y - oy) * s;
+                if (V.tone[j] === TONE.petal) y += petalDy(now, V.col[j]);
             }
-            if (live) wind.step(dt, V.n, bx, by);
-            for (let j = 0; j < V.n; j++) {
-                const s = m1.from[j];
-                const e = easePetal(clamp01((t - T.morph - V.order[j] * T.morphStagger) / (T.morphDur - T.morphStagger)));
-                const near = wind.near(bx[j], by[j]);
-                r.glyph(bx[j] + wind.ox[j], by[j] + wind.oy[j], e < 0.5 ? F.code[s] : V.code[j], true, near ? TONE_KEY[V.tone[j]] : 'ink', 1);
-            }
+            bx[j] = x; by[j] = y;
+        }
+        if (live) wind.step(dt, V.n, bx, by);
+        for (let j = 0; j < V.n; j++) {
+            const src = m1.from[j], tone = V.tone[j];
+            const e = easePetal(clamp01((t - T.morph - V.order[j] * T.morphStagger) / (T.morphDur - T.morphStagger)));
+            const code = e < 0.5 ? F.code[src] : V.code[j];
+            let a = 1;
+            if (idle) a *= life.presence(j, now);
+            const x = bx[j] + wind.ox[j], y = by[j] + wind.oy[j];
+            if (life.sparkle?.i === j) { r.glyph(x, y, SPARK, false, 'lilac', a); continue; }
+            const w = idle ? 1 : bloomWeight(t, tone);
+            const tint = TONE_KEY[tone];
+            if (w < 1) r.glyph(x, y, code, true, wind.near(x, y) ? tint : 'ink', a * (1 - w));
+            if (w > 0) r.glyph(x, y, code, true, tint, a * w, 1, tone === TONE.center);
+        }
+        if (t < T.bloom) {
             // surplus flourish glyphs fall away like petals
             const u = easePetal(clamp01((t - T.morph) / T.morphDur));
             for (const i of m1.surplus) {
                 const d = 12 + hash(i) * 28;
                 r.glyph(fp.x[i] + d * u, fp.y[i] + d * u, F.code[i], true, 'ink', 1 - u);
             }
-            return;
-        }
-
-        // lily: gather → bloom → idle
-        const idle = t >= T.idle;
-        const s = idle ? breatheScale(now - idleSince) : 1;
-        const ox = lp.x[l0], oy = lp.y[l0];
-        for (let k = 0; k < Lp.n; k++) {
-            const src = m2[k];
-            let x = lp.x[k], y = lp.y[k];
-            if (src >= 0 && t < T.idle) {
-                const e = easePetal(clamp01((t - T.gather - V.order[src] * T.gatherStagger) / (T.gatherDur - T.gatherStagger)));
-                [x, y] = curve(vp.x[src], vp.y[src], lp.x[k], lp.y[k], e);
-            }
-            if (idle) {
-                x = ox + (x - ox) * s; y = oy + (y - oy) * s;
-                if (Lp.tone[k] === TONE.petal) y += petalDy(now, Lp.col[k]);
-            }
-            bx[k] = x; by[k] = y;
-        }
-        if (live) wind.step(dt, Lp.n, bx, by);
-        for (let k = 0; k < Lp.n; k++) {
-            const src = m2[k], tone = Lp.tone[k];
-            let a = 1, scale = 1, code = AT, braille = false;
-            if (src >= 0) {
-                const local = clamp01((t - T.gather - V.order[src] * T.gatherStagger) / (T.gatherDur - T.gatherStagger));
-                if (local < 0.6) { braille = true; code = V.code[src]; }
-            } else {
-                const t0 = T.gather + T.gatherExtrasAt + Lp.order[k] * (T.gatherDur - T.gatherExtrasAt - T.appear);
-                if (t < t0) continue;
-                const ap = appear(t, t0); a = ap.alpha; scale = ap.scale;
-            }
-            if (idle) a *= life.presence(k, now);
-            const x = bx[k] + wind.ox[k], y = by[k] + wind.oy[k];
-            if (life.sparkle?.i === k) { r.glyph(x, y, SPARK, false, 'lilac', a); continue; }
-            const w = idle ? 1 : bloomWeight(t, tone);
-            const tint = TONE_KEY[tone];
-            if (w < 1) r.glyph(x, y, code, braille, wind.near(x, y) ? tint : 'ink', a * (1 - w), scale);
-            if (w > 0) r.glyph(x, y, code, braille, tint, a * w, scale, tone === TONE.center);
         }
         for (const d of life.drifts) {
             const st = driftState(d, now);
-            r.glyph(st.x, st.y, AT, false, 'petal', st.alpha);
+            r.glyph(st.x, st.y, V.code[d.i], true, 'petal', st.alpha);
         }
     }
 
@@ -164,7 +138,7 @@ export async function mountGarden(root: HTMLElement) {
         const n = 6 + Math.floor(Math.random() * 5);
         for (let i = 0; i < n; i++) {
             const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.2, v = 80 + Math.random() * 110;
-            bursts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t0: now, code: Math.random() < 0.5 ? AT : FLOWER });
+            bursts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t0: now, code: Math.random() < 0.5 ? SPARK : FLOWER });
         }
     }
     function drawBursts(now: number, dt: number) {

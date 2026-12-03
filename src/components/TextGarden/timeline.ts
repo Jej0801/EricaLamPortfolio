@@ -5,23 +5,13 @@ export const T = {
     grow: 300, growDur: 2200,
     hold: 2700, holdDur: 600,
     morph: 3300, morphDur: 2000, morphStagger: 500,
-    vineHold: 5300, vineHoldDur: 700,
-    gather: 6000, gatherDur: 2400, gatherStagger: 500, gatherExtrasAt: 400,
-    bloom: 8400, bloomDur: 1200,
-    idle: 9600,
+    bloom: 5300, bloomDur: 1200, pulseDur: 700,
+    idle: 6500,
     appear: 240, flicker: 60,
 } as const;
 
-/** Text column fades up when the art reaches this point (§4 layout: "after the lily has started blooming"). */
-export const TEXT_AT = T.vineHold;
-
-export type Phase = 'grow' | 'morph' | 'gather' | 'idle';
-export function phaseAt(t: number): Phase {
-    if (t < T.morph) return 'grow';
-    if (t < T.gather) return 'morph';
-    if (t < T.idle) return 'gather';
-    return 'idle';
-}
+/** Text column fades up as the vine starts to bloom. */
+export const TEXT_AT = T.bloom;
 
 export const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 // --ease-petal: cubic-bezier(0.22, 1, 0.36, 1), approximated by a fast-out curve

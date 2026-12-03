@@ -143,12 +143,13 @@ function growthOrder(cells, seed) {
 
 // ---------- pieces ----------
 function flourish() {
-    // braille 60 cols × 80 rows → 120 × 320 px
-    const cols = 60, rows = 80, r = new Raster(cols * 2, rows * 4);
-    const bottom = [44, 286], top = [76, 38];
+    // braille 60 cols × 52 rows → 120 × 208 px
+    const cols = 60, rows = 52, r = new Raster(cols * 2, rows * 4);
+    const sy = 0.65; // squashed so it shares a landscape box with the vine
+    const bottom = [44, 286 * sy], top = [76, 38 * sy];
     r.stroke(spiral(bottom[0], bottom[1], 3, 26, Math.PI * 0.2, 1.6), (t) => 2 + t * 3, TONE.petal);
     const s = bezier([bottom[0] + 26 * Math.cos(Math.PI * 0.2 + 1.6 * 2 * Math.PI), bottom[1] + 26 * Math.sin(Math.PI * 0.2 + 1.6 * 2 * Math.PI)],
-        [118, 220], [2, 130], [top[0] - 26, top[1] + 8]);
+        [118, 220 * sy], [2, 130 * sy], [top[0] - 26, top[1] + 8]);
     r.stroke(s, (t) => 5 - 2 * Math.abs(t - 0.5), TONE.stem);
     r.stroke(spiral(top[0], top[1], 26, 3, Math.PI * 0.95, 1.5), (t) => 5 - t * 3, TONE.petal);
     // little leaves along the curve
@@ -163,37 +164,67 @@ function flourish() {
 }
 
 function vine() {
-    // braille 100 cols × 70 rows → 200 × 280 px; blossoms in the top band
-    const cols = 100, rows = 70, r = new Raster(cols * 2, rows * 4);
-    const base = [14, 272];
-    // main stem: from the bottom-left base up into a wave along the top
-    const stem = bezier(base, [10, 170], [40, 110], [70, 92]);
-    const wave = bezier([70, 92], [110, 70], [140, 112], [188, 84]);
-    r.stroke(stem, (t) => 6 - t * 2, TONE.stem);
-    r.stroke(wave, (t) => 4 - t * 1.5, TONE.stem);
-    // left curls
-    r.stroke(spiral(26, 196, 18, 3, 0, 1.4), (t) => 3.5 - t * 1.5, TONE.stem);
-    r.stroke(spiral(34, 132, 14, 2, Math.PI, 1.3), (t) => 3 - t, TONE.stem);
-    // tendrils + leaves
+    // braille 120 cols × 50 rows → 240 × 200 px, landscape.
+    // A vine with curls on the left, an arc across the top carrying three blossom clusters,
+    // and a leafy runner along the bottom.
+    const cols = 120, rows = 50, r = new Raster(cols * 2, rows * 4);
+    const base = [18, 196];
     const rnd = mulberry32(21);
-    for (const [i, side] of [[40, 1], [90, -1], [140, 1]]) {
-        const [x, y] = wave[i];
-        r.ellipse(x + 6, y + side * 12, 10, 3.2, side * 0.7, TONE.stem);
-    }
-    for (const i of [60, 120, 170]) {
-        const [x, y] = stem[i];
-        r.ellipse(x + 10, y - 2, 11, 3.4, -0.5 + rnd() * 0.3, TONE.stem);
-    }
-    // three blossom clusters up top (stalks rise from the wave)
-    const blossoms = [[62, 42], [118, 30], [170, 44]];
-    for (const [bx, by] of blossoms) {
-        const near = wave.reduce((a, p) => (Math.abs(p[0] - bx) < Math.abs(a[0] - bx) ? p : a));
-        r.stroke(bezier(near, [near[0], near[1] - 20], [bx, by + 24], [bx, by + 10], 60), 2.2, TONE.stem);
+    const path = (...segs) => segs.flatMap((s, i) => (i ? bezier(...s).slice(1) : bezier(...s)));
+
+    const climb = path([base, [40, 172], [4, 134], [30, 104]], [[30, 104], [52, 76], [40, 54], [82, 48]]);
+    const arc = path([[82, 48], [114, 42], [124, 72], [156, 66]], [[156, 66], [186, 60], [196, 40], [234, 46]]);
+    const runner = path([climb[120], [80, 150], [140, 116], [186, 140]], [[186, 140], [208, 152], [222, 150], [232, 138]]);
+    r.stroke(climb, (t) => 6 - t * 2.4, TONE.stem);
+    r.stroke(arc, (t) => 3.8 - t * 1.6, TONE.stem);
+    r.stroke(runner, (t) => 3.6 - t * 2, TONE.stem);
+
+    // curls, each sprouting from the vine
+    const curl = (from, cx, cy, r0, a0, turns, w) => {
+        const sp = spiral(cx, cy, r0, 2.5, a0, turns);
+        r.stroke(bezier(from, [from[0] + (sp[0][0] - from[0]) * 0.3, from[1] - 5], [sp[0][0], sp[0][1] + 5], sp[0], 40), w, TONE.stem);
+        r.stroke(sp, (t) => w - t * (w - 1.4), TONE.stem);
+    };
+    curl(climb[40], 56, 170, 17, Math.PI * 0.9, 1.45, 3.2);
+    curl(climb[170], 12, 84, 11, Math.PI * 0.1, 1.35, 2.6);
+    curl(climb[330], 30, 26, 9, Math.PI * 1.6, 1.3, 2.2);
+    curl(arc[150], 124, 92, 8, Math.PI * 1.4, 1.25, 1.9);
+    curl(runner[380], 226, 118, 8, Math.PI * 1.1, 1.2, 1.8);
+
+    // pointed leaves with a midrib gap
+    const leaf = (x, y, len, ang, w = 4.4) => {
+        const pts = [];
+        for (let i = 0; i <= 60; i++) { const t = i / 60; pts.push([x + Math.cos(ang) * len * t, y + Math.sin(ang) * len * t]); }
+        r.stroke(pts, (t) => w * 2 * Math.pow(Math.sin(Math.PI * t), 0.9), TONE.leaf);
+        for (let i = 12; i < 48; i++) r.clear(pts[i][0], pts[i][1]);
+    };
+    [[70, -2.4], [200, 0.4], [260, -2.6], [360, -0.5]].forEach(([i, a]) => {
+        const [x, y] = climb[Math.min(i, climb.length - 1)];
+        leaf(x, y, 15 + rnd() * 4, a + (rnd() - 0.5) * 0.3);
+    });
+    [[60, 1.2], [220, 1.9], [320, 1.0]].forEach(([i, a]) => { const [x, y] = arc[i]; leaf(x, y, 12 + rnd() * 3, a, 3.6); });
+    [[60, -1.1], [130, 1.3], [200, -1.3], [270, 1.2], [330, -1.0]].forEach(([i, a]) => { const [x, y] = runner[i]; leaf(x, y, 14 + rnd() * 4, a + (rnd() - 0.5) * 0.4, 4); });
+    // a few small blooms along the runner
+    const flower = (cx, cy, rad) => {
         for (let k = 0; k < 5; k++) {
-            const a = (k / 5) * Math.PI * 2 - Math.PI / 2;
-            r.ellipse(bx + Math.cos(a) * 11, by + Math.sin(a) * 11, 9, 5.5, a, TONE.petal);
+            const a = (k / 5) * Math.PI * 2 - Math.PI / 2 + rnd() * 0.2;
+            r.ellipse(cx + Math.cos(a) * rad * 0.95, cy + Math.sin(a) * rad * 0.95, rad * 0.72, rad * 0.46, a, TONE.petal);
         }
-        r.disc(bx, by, 5, TONE.center);
+        r.disc(cx, cy, rad * 0.36, TONE.center);
+    };
+    flower(runner[160][0], runner[160][1] - 9, 5);
+    flower(runner[300][0] + 2, runner[300][1] + 9, 4.5);
+
+    // three blossom clusters along the top
+    const clusters = [[78, 22], [146, 20], [212, 24]];
+    for (const [cx, cy] of clusters) {
+        const near = arc.concat(climb).reduce((a, p) => (Math.hypot(p[0] - cx, p[1] - cy - 22) < Math.hypot(a[0] - cx, a[1] - cy - 22) ? p : a));
+        for (const [dx, dy] of [[0, 0], [-15, 10], [14, 11]]) r.stroke(bezier(near, [near[0], near[1] - 8], [cx + dx, cy + dy + 10], [cx + dx, cy + dy], 40), 1.6, TONE.stem);
+        flower(cx, cy, 10);
+        flower(cx - 15, cy + 10, 6.5);
+        flower(cx + 14, cy + 11, 6);
+        r.ellipse(cx - 7, cy - 14, 2.4, 3.8, 0.3, TONE.petal);
+        r.ellipse(cx + 9, cy - 13, 2.2, 3.4, -0.4, TONE.petal);
     }
     const cells = toBraille(r, cols, rows);
     return { id: 'vine', cols, rows, braille: true, cells: growthOrder(cells, [base[0] / 2, base[1] / 4]) };

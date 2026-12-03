@@ -9,7 +9,7 @@ const links = [
     { href: anchor('about'), label: 'about', id: 'about' },
     { href: anchor('work'), label: 'work', id: 'work' },
     { href: anchor('contact'), label: 'contact', id: 'contact' },
-    { href: url(site.resume), label: 'résumé', id: '' },
+    { href: url(site.resume), label: 'résumé', id: '', external: true },
 ];
 ---
 <header class="nav" data-nav>
@@ -19,7 +19,7 @@ const links = [
             <span>erica</span>
         </a>
         <nav class="nav-links" aria-label="Main">
-            {links.map((l) => <a href={l.href} data-section={l.id || undefined}>{l.label}</a>)}
+            {links.map((l) => <a href={l.href} data-section={l.id || undefined} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>{l.label}</a>)}
         </nav>
         <div class="nav-tools">
             <button class="theme-toggle" type="button" data-theme-toggle aria-label="switch to dark theme">
@@ -30,7 +30,7 @@ const links = [
     </div>
     <div class="menu-sheet" id="menu-sheet" hidden>
         <nav aria-label="Menu">
-            {links.map((l) => <a href={l.href} data-menu-link>{l.label}</a>)}
+            {links.map((l) => <a href={l.href} data-menu-link target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>{l.label}</a>)}
         </nav>
         <pre class="braille menu-flourish" aria-hidden="true">{flourish}</pre>
     </div>

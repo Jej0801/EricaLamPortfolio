@@ -38,6 +38,8 @@ const projects = defineCollection({
             model: z.object({ src: z.string(), poster: z.string().optional(), alt: z.string() }).optional(),
             video: z.object({ src: z.string(), poster: z.string().optional(), caption: z.string() }).optional(),
             downloads: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+            // Links to the project's own material (CAD, report, slides, video, repo), shown under "links".
+            links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
             // Company/internship work: shows a "details available on request" notice.
             confidential: z.boolean().default(false),
             draft: z.boolean().default(false),

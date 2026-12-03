@@ -42,20 +42,27 @@ export async function mountGarden(root: HTMLElement) {
         if (!rect.width) return false;
         r.setLayout(makeLayout(rect.width, rect.height, maxCols, maxRows));
         fp = positions(F, r.L); vp = positions(V, r.L);
-        // the vine's three blossoms: group centre glyphs by column gaps, then attach petals to the nearest
-        const centres = Array.from({ length: V.n }, (_, i) => i).filter((i) => V.tone[i] === TONE.center).sort((a, b) => V.col[a] - V.col[b]);
-        const groups: number[][] = [];
-        for (const i of centres) {
-            const g = groups[groups.length - 1];
-            if (g && V.col[i] - V.col[g[g.length - 1]] <= 6) g.push(i); else groups.push([i]);
-        }
-        clusters = groups.map((g) => [g.reduce((s, i) => s + vp.x[i], 0) / g.length, g.reduce((s, i) => s + vp.y[i], 0) / g.length]);
+        // the vine's blooms and buds: flood-fill touching petal/centre glyphs (within 2 cells) into
+        // clusters, each pulsing about its own middle
+        const cellOf = new Map<number, number>();
+        for (let i = 0; i < V.n; i++) if (V.tone[i] >= TONE.petal) cellOf.set(V.row[i] * 4096 + V.col[i], i);
         vCluster = new Int16Array(V.n).fill(-1);
-        for (let i = 0; i < V.n; i++) {
-            if (V.tone[i] < TONE.petal) continue;
-            let best = -1, bd = Infinity;
-            clusters.forEach(([x, y], c) => { const d = (vp.x[i] - x) ** 2 + (vp.y[i] - y) ** 2; if (d < bd) { bd = d; best = c; } });
-            vCluster[i] = best;
+        clusters = [];
+        for (const start of cellOf.values()) {
+            if (vCluster[start] >= 0) continue;
+            const c = clusters.length, q = [start];
+            vCluster[start] = c;
+            let sx = 0, sy = 0;
+            for (let k = 0; k < q.length; k++) {
+                const i = q[k];
+                sx += vp.x[i]; sy += vp.y[i];
+                for (let dy = -2; dy <= 2; dy++)
+                    for (let dx = -2; dx <= 2; dx++) {
+                        const j = cellOf.get((V.row[i] + dy) * 4096 + V.col[i] + dx);
+                        if (j !== undefined && vCluster[j] < 0) { vCluster[j] = c; q.push(j); }
+                    }
+            }
+            clusters.push([sx / q.length, sy / q.length]);
         }
         return true;
     }

@@ -115,7 +115,8 @@ const petalTxt = petalGrid.map((r) => r.join('').replace(/\s+$/, '')).join('\n')
         document.addEventListener('garden:text', show);
         // …but never makes anyone wait: any interaction shows it straight away
         ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => window.addEventListener(t, show, { once: true, passive: true }));
-        setTimeout(show, 6000);
+        const afterIntro = (fn: () => void) => (document.documentElement.classList.contains('intro-on') ? document.addEventListener('intro:done', fn, { once: true }) : fn());
+        afterIntro(() => setTimeout(show, 6000));
 
         // scroll cue: ⡇ ⡆ ⡄ ⡀ every 260ms
         const cue = document.querySelector('[data-scroll-cue]');

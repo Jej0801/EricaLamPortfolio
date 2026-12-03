@@ -20,6 +20,10 @@ results:
   - { value: "25", unit: "%", label: "shorter production time" }
   - { value: "10", unit: "trials", label: "full-factorial DOE" }
 onObjectText: "ONE AXIS, REPEATABLE EVERY TIME"
+# links to the project's own material, e.g.
+#   - { label: "cad files", href: "https://..." }
+#   - { label: "final report", href: "/reports/medical-test-fixture.pdf" }
+links: []
 doodle: bolt
 confidential: true
 ---

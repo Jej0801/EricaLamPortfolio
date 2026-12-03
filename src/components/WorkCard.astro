@@ -10,9 +10,13 @@ const paper = ['scrap-grid', 'scrap-gingham', 'scrap-sage', 'scrap-blush'][index
 const tape = index % 2 ? 'blush' : 'sage';
 const p = project.data;
 const lead = p.results[0];
+const page = url(`/projects/${project.id}`);
+// "#demo" style links point into the project page; site paths get the base; full URLs open in a new tab
+const href = (h: string) => (h.startsWith('#') ? `${page}${h}` : h.startsWith('http') ? h : url(h));
+const external = (h: string) => h.startsWith('http');
 const year = (p.date.match(/\d{4}/g) ?? [p.date]).pop();
 ---
-<a class:list={['work-card', { featured }]} href={url(`/projects/${project.id}`)} data-reveal>
+<article class:list={['work-card', { featured }]} data-reveal>
     <Washi color={tape} variant={((index % 3) + 1) as 1 | 2 | 3} rot={index % 2 ? 3 : -4} style="top:2px; left:42%;" />
     <div class="work-media" style={`view-transition-name: media-${project.id}`}>
         {p.hero ? (
@@ -26,11 +30,16 @@ const year = (p.date.match(/\d{4}/g) ?? [p.date]).pop();
     </div>
     <div class="work-body">
         <div class="work-title-row">
-            <h3 class="work-title">{p.title.toLowerCase()}</h3>
+            <h3 class="work-title"><a class="work-link" href={page}>{p.title.toLowerCase()}</a></h3>
             <span class="label work-meta"><time>{year}</time> · {p.roleShort ?? p.status}</span>
         </div>
         <span class="braille work-vine" aria-hidden="true">⠀⠤⠶⠤⠒⠉⠒⠤⠶⠤⠀⠤⠶⠤⠒⠉⠒⠤⠶⠤⠀⠤⠶⠤⠒⠉⠒⠤⠶⠤⠀</span>
         <p class="work-desc">{p.summary}</p>
         <ul class="tags" aria-label="skills">{p.tags.map((t) => <li class="tag">{t.toLowerCase()}</li>)}</ul>
+        {p.links.length > 0 && (
+            <ul class="work-links" aria-label={`${p.title} links`}>
+                {p.links.map((l) => <li><a href={href(l.href)} target={external(l.href) ? '_blank' : undefined} rel={external(l.href) ? 'noopener' : undefined}>{l.label} {external(l.href) ? '↗' : '→'}</a></li>)}
+            </ul>
+        )}
     </div>
-</a>
+</article>

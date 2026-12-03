@@ -1,0 +1,67 @@
+---
+// Home-page intro: on every load the flower mark stitches itself in at the centre of a blank sheet,
+// then flies up into the nav corner and hands over to the hero (which waits for `intro:done`).
+// Skipped with reduced motion and without JS; any key, tap or scroll skips ahead.
+import LilyMark from './LilyMark.astro';
+---
+<div class="intro" data-intro aria-hidden="true">
+    <LilyMark height="min(46vh, 340px)" class="intro-mark" />
+</div>
+
+<script>
+    const root = document.documentElement;
+    const intro = document.querySelector<HTMLElement>('[data-intro]');
+    let finished = false;
+    const finish = () => {
+        if (finished) return;
+        finished = true;
+        root.classList.remove('intro-on');
+        root.classList.add('intro-landed');
+        intro?.remove();
+        document.dispatchEvent(new Event('intro:done'));
+    };
+    if (!intro || !root.classList.contains('intro-on')) {
+        intro?.remove();
+    } else {
+        const big = intro.querySelector<SVGElement>('.intro-mark')!;
+        const target = document.querySelector<SVGElement>('.nav-brand .lily-mark');
+        let leaving = false;
+        const fly = () => {
+            if (leaving) return;
+            leaving = true;
+            if (!target) return finish();
+            const a = big.getBoundingClientRect(), b = target.getBoundingClientRect();
+            const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+            const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+            const s = b.height / a.height;
+            // the finished mark is already drawn, so stop the per-dot animation from replaying mid-flight
+            big.classList.add('done');
+            intro.classList.add('leaving');
+            big.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${s})` }], {
+                duration: 850, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards',
+            }).finished.then(finish, finish);
+        };
+        // stitch-in takes ~1.9 s; hold a moment, then fly
+        setTimeout(fly, 2400);
+        ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach((t) => window.addEventListener(t, fly, { once: true, passive: true }));
+        setTimeout(finish, 6000); // failsafe
+    }
+</script>
+
+<style>
+    .intro { display: none; }
+    :global(html.intro-on) { overflow: hidden; }
+    :global(html.intro-on) .intro {
+        display: grid; place-items: center;
+        position: fixed; inset: 0; z-index: 1000;
+        background: var(--paper);
+        transition: background-color 850ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .intro.leaving { background-color: transparent; }
+    .intro :global(.intro-mark) { will-change: transform; }
+    .intro :global(.intro-mark.done circle) { animation: none; }
+    /* the nav mark waits, unanimated, for the intro mark to land on it */
+    :global(html.intro-on .nav-brand .lily-mark) { visibility: hidden; }
+    :global(html.intro-on .nav-brand .lily-mark circle),
+    :global(html.intro-landed .nav-brand .lily-mark circle) { animation: none; }
+</style>

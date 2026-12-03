@@ -19,6 +19,10 @@ results:
   - { value: "3", unit: "", label: "design iterations" }
   - { value: "50", unit: "%", label: "faster assembly" }
 onObjectText: "WHISKS LIKE YOU WOULD"
+# links to the project's own material, e.g.
+#   - { label: "cad files", href: "https://..." }
+#   - { label: "final report", href: "/reports/matcha-whisker.pdf" }
+links: []
 doodle: star
 ---
 

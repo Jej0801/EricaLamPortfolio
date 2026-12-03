@@ -149,12 +149,15 @@ Art is real text (or drawn glyph-by-glyph on canvas), never a PNG.
 | Id | Glyph style | Role |
 |---|---|---|
 | flourish | braille U+2800–U+28FF, S-curve scroll with curls | Hero frame 1; page-edge ornament |
-| vine | braille, vine with left curls and three blossom clusters along the top | Hero frame 2; section divider (top band) |
-| lily | `@` + space, open bloom, stamens, long leaves | Hero frame 3 (bloom); favicon; footer |
+| vine | braille, vine with left curls; along the top an open lily, a bunch of tulips and a second lily; buds on the runner | Hero frame 2; section divider (top band) |
+| lily | `@` + space, open star lily with stamens, a bud, lance leaves alternating up the stem | Hero frame 3 (bloom); favicon; footer |
+
+**Traced art (current):** the hero swirl (flourish), the hero flower (vine) and the nav/intro mark are traced dot-for-dot from reference images into `src/art/source/<id>.dots.txt` (one character per dot: P petal · L leaf · S stem · A centre). `build-art.mjs` prefers these over the procedural drawings below. The home page opens on an intro (src/components/Intro.astro): the mark stitches in at the centre, flies to the nav, then the hero plays.
 
 **Pipeline:** `npm run art` → `scripts/build-art.mjs` → `src/art/raw/*.txt` + `src/art/art.json`.
 - Braille encoding: 2×4 pixel cells, bits (0,0)=0x01 (0,1)=0x02 (0,2)=0x04 (1,0)=0x08 (1,1)=0x10 (1,2)=0x20 (0,3)=0x40 (1,3)=0x80; blank cells are U+2800.
 - Lily: `@` where dark, space where light, rows corrected ×0.5 for glyph aspect.
+- Shapes are drawn filet-crochet style: each new petal or leaf opens a thin gap where it overlaps earlier art; lily tepals are one solid shape with open lines along the nearer tepals and an open vein down each.
 - `order` (0–1): breadth-first flood from a seed (flourish: bottom curl · vine: left stem base · lily: stem base), so pieces grow like plants.
 - `tone`: stem | leaf | petal | center (lily: top-45% bloom box = petal, radius-8 cluster at bloom centroid = center, 6-col stem band = stem, rest leaf · vine: blossoms petal, their middles center, rest stem · flourish: curls petal, rest stem).
 

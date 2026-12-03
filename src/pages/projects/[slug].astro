@@ -23,6 +23,8 @@ const og = p.hero ? (await getImage({ src: p.hero.src, width: 1200, height: 630,
 const statusLabel = { 'in progress': 'in progress', prototype: 'prototype', tested: 'tested', shipped: 'shipped' }[p.status];
 const words = p.title.toLowerCase().split(' ');
 const last = words.pop();
+const href = (h: string) => (h.startsWith('http') || h.startsWith('#') ? h : url(h));
+const external = (h: string) => h.startsWith('http');
 ---
 <Base title={p.title} description={p.summary} ogImage={og} ogType="article">
     <main id="main" class="project-page container">
@@ -67,14 +69,10 @@ const last = words.pop();
                     <dt class="label">status</dt><dd>{statusLabel}</dd>
                     <dt class="label">tools</dt><dd>{p.tools.join(' · ')}</dd>
                 </dl>
-                <div>
-                    <h2 class="label facts-head">what i owned</h2>
-                    <ul class="facts-items">{p.ownership.map((o) => <li>{o}</li>)}</ul>
-                </div>
-                {p.teamContributions.length > 0 && (
+                {p.links.length > 0 && (
                     <div>
-                        <h2 class="label facts-head">team contributions</h2>
-                        <ul class="facts-items team">{p.teamContributions.map((o) => <li>{o}</li>)}</ul>
+                        <h2 class="label facts-head">links</h2>
+                        <ul class="project-links">{p.links.map((l) => <li><a class="text-link" href={href(l.href)} target={external(l.href) ? '_blank' : undefined} rel={external(l.href) ? 'noopener' : undefined}>{l.label} {external(l.href) ? '↗' : '↓'}</a></li>)}</ul>
                     </div>
                 )}
                 {p.downloads.length > 0 && (
@@ -90,11 +88,25 @@ const last = words.pop();
             <p class="tag confidential">company work · sanitized descriptions · details available on request</p>
         )}
 
+        <!-- What I owned + team contributions -->
+        <section class="owned-block" aria-label="Contributions">
+            <div>
+                <h2 class="label facts-head">what i owned</h2>
+                <ul class="main-points">{p.ownership.map((o) => <li>{o}</li>)}</ul>
+            </div>
+            {p.teamContributions.length > 0 && (
+                <div>
+                    <h2 class="label facts-head">team contributions</h2>
+                    <ul class="main-points team">{p.teamContributions.map((o) => <li>{o}</li>)}</ul>
+                </div>
+            )}
+        </section>
+
         {(p.video || p.model) && (
             <div class="media-row">
                 {p.video && (
-                    <figure class="media-figure">
-                        <video src={url(p.video.src)} poster={p.video.poster && url(p.video.poster)} muted loop playsinline autoplay preload="none"></video>
+                    <figure class="media-figure" id="demo">
+                        <video src={url(p.video.src)} poster={p.video.poster && url(p.video.poster)} muted loop playsinline autoplay controls preload="metadata"></video>
                         <figcaption class="label">{p.video.caption}</figcaption>
                     </figure>
                 )}
@@ -108,7 +120,7 @@ const last = words.pop();
         )}
 
         <!-- 4–9: Problem → Design → Analysis → Build → Testing → Reflection (from Markdown) -->
-        <div class="project-body">
+        {sections.length > 0 && <div class="project-body">
             {sections.length > 0 && (
                 <nav class="toc" aria-label="On this page">
                     <p class="label">on this page</p>
@@ -118,7 +130,7 @@ const last = words.pop();
             <article class="prose">
                 <Content />
             </article>
-        </div>
+        </div>}
 
         <div class="vine-divider" data-fit>
             <AsciiReveal piece="vine" rows={[0, 22]} class="vine-band" duration={1200} />

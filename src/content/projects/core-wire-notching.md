@@ -2,7 +2,7 @@
 title: Automated Core Wire Notching Device
 summary: "Benchtop grinding fixture that notches medical core wire at 0.0008 in (20 µm) per step, with self-homing, automated passes, and 4 safety interlocks."
 order: 1
-date: "‹Month Year – Month Year›"
+date: "‹June 2026 – August 2026›"
 duration: "‹duration›"
 role: "‹role›"
 roleShort: "‹role›"

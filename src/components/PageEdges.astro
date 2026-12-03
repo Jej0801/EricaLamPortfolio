@@ -1,0 +1,25 @@
+---
+// ≥1280px: the flourish runs down both page margins (mirrored on the right), 0.15× parallax.
+import flourish from '../art/raw/flourish.txt?raw';
+---
+<div class="edges" aria-hidden="true">
+    <pre class="braille edge edge-left">{flourish}</pre>
+    <pre class="braille edge edge-right">{flourish}</pre>
+</div>
+
+<style>
+    .edges { display: none; }
+    @media (min-width: 1280px) {
+        .edges { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+        .edge {
+            position: absolute; top: 15vh;
+            margin: 0;
+            font-size: calc(70vh / 74); /* 74 rows fill 70vh */
+            color: var(--ink-faint);
+            opacity: 0.18;
+            transform: translateY(calc(var(--edge-shift, 0) * 1px));
+        }
+        .edge-left { left: var(--s-4); }
+        .edge-right { right: var(--s-4); scale: -1 1; }
+    }
+</style>

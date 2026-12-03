@@ -1,0 +1,13 @@
+---
+// The lily bloom, downsampled to dots (same source as favicon.svg).
+import mark from './lily-mark.json';
+interface Props { size?: number; class?: string }
+const { size = 20, class: cls } = Astro.props;
+---
+<svg class:list={['lily-mark', cls]} width={size} height={size} viewBox={`0 0 ${mark.n} ${mark.n}`} aria-hidden="true">
+    {mark.dots.map(([x, y]) => <circle cx={x + 0.5} cy={y + 0.5} r="0.46" />)}
+</svg>
+
+<style>
+    .lily-mark { fill: var(--blush-deep); flex: none; }
+</style>

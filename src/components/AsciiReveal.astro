@@ -1,0 +1,24 @@
+---
+// A floral piece rendered as text that grows in by order when scrolled into view (DESIGN.md §5).
+// Optional row crop (e.g. the vine's top band). Blossom glyphs carry data-tone for tinting.
+import art from '../art/art.json';
+
+interface Props {
+    piece: 'flourish' | 'vine' | 'lily';
+    rows?: [number, number];
+    class?: string;
+    duration?: number; // ms
+}
+const { piece, rows, class: cls, duration = 1600 } = Astro.props;
+type Raw = { cols: number; rows: number; braille: boolean; g: number[] };
+const p = (art as Record<string, Raw>)[piece];
+const [r0, r1] = rows ?? [0, p.rows];
+const grid: ({ ch: string; o: number; t: number } | null)[][] = Array.from({ length: r1 - r0 }, () => Array(p.cols).fill(null));
+for (let i = 0; i < p.g.length; i += 5) {
+    const [x, y, code, order, tone] = p.g.slice(i, i + 5);
+    if (y < r0 || y >= r1) continue;
+    grid[y - r0][x] = { ch: p.braille ? String.fromCodePoint(0x2800 + code) : '@', o: order / 1000, t: tone };
+}
+const blank = p.braille ? '⠀' : ' ';
+---
+<pre class:list={['ascii-reveal', p.braille ? 'braille' : 'ascii', cls]} aria-hidden="true" style={`--dur:${duration}ms`} data-ascii-reveal>{grid.map((row) => <>{row.map((c) => c ? <i data-tone={c.t} style={`--o:${c.o.toFixed(3)}`}>{c.ch}</i> : blank)}{'\n'}</>)}</pre>

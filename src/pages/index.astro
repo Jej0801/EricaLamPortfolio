@@ -1,122 +1,117 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import { site, skills, url } from '../data/site';
+import TextGarden from '../components/TextGarden/TextGarden.astro';
+import Heading from '../components/Heading.astro';
+import Button from '../components/Button.astro';
+import AsciiReveal from '../components/AsciiReveal.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { site, url } from '../data/site';
 import { getProjects } from '../data/projects';
+import art from '../art/art.json';
+import lilyTxt from '../art/raw/lily.txt?raw';
 
 const projects = await getProjects();
-const featured = projects.slice(0, 6);
-const [p1, p2, p3] = projects;
+const featuredFirst = projects.length % 2 === 1;
 
-// Draggable scraps in the playground link to the top three projects.
-const scraps = [
-    { p: p1, cls: 'scrap-grid', style: 'top:430px; left:calc(50vw - 41vw - 40px); width:220px; height:220px;', tape: 'sage', tapeStyle: 'top:-12px; left:60px; --rot:-4deg;' },
-    { p: p2, cls: 'scrap-gingham', style: 'top:96px; left:calc(50vw + 17vw); width:200px; height:200px;', tape: 'blush', tapeStyle: 'top:-12px; left:50px; --rot:3deg;' },
-    { p: p3, cls: 'round', style: 'top:690px; left:calc(50vw - 20vw - 100px); width:200px; height:200px;' },
-].filter((s) => s.p);
+// contact backdrop: a second copy of the lily holding only petal + centre glyphs (tinted on email hover)
+const L = (art as Record<string, { cols: number; rows: number; g: number[] }>).lily;
+const petalGrid = Array.from({ length: L.rows }, () => Array(L.cols).fill(' '));
+for (let i = 0; i < L.g.length; i += 5) if (L.g[i + 4] >= 2) petalGrid[L.g[i + 1]][L.g[i]] = '@';
+const petalTxt = petalGrid.map((r) => r.join('').replace(/\s+$/, '')).join('\n');
 ---
 <Base home>
-    <!-- Playground hero: draggable stickers & cards around a glowing centre -->
-    <section id="home" class="playground" aria-label="Playground">
-        <div class="blob-field" aria-hidden="true">
-            <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-            <span class="blob b4"></span><span class="blob b5"></span><span class="blob b6"></span>
-        </div>
-        <div id="vein-field" class="vein-field" aria-hidden="true"></div>
-
-        <div class="background">
-            <div class="draggable sticker" style="top:140px; left:calc(50vw - 34vw);" aria-hidden="true">
-                <svg class="doodle"><use href="#d-bow-filled"/></svg></div>
-            <div class="draggable sticker" style="top:600px; left:calc(50vw + 32vw);" aria-hidden="true">
-                <svg class="doodle"><use href="#d-star-swirl"/></svg></div>
-            <div class="draggable sticker" style="top:820px; left:calc(50vw + 22vw);" aria-hidden="true">
-                <svg class="doodle"><use href="#d-spring"/></svg></div>
-            <div class="draggable sticker" style="top:720px; left:calc(50vw - 38vw);" aria-hidden="true">
-                <svg class="doodle"><use href="#d-gear"/></svg></div>
-
-            {scraps.map((s, i) => (
-                <a class={`draggable small-box ${s.cls}`} href={url(`/projects/${s.p.id}`)} style={s.style}>
-                    {s.tape && <span class="washi" data-color={s.tape} style={s.tapeStyle}></span>}
-                    <svg class="doodle box-doodle" aria-hidden="true"><use href={`#d-${s.p.data.doodle}`}/></svg>
-                    <span class="box-label">SAMPLE ({String(i + 1).padStart(2, '0')})</span>
-                    <span class="box-title">{s.p.data.title}</span>
-                    <span class="box-tag">{s.p.data.tags.slice(0, 2).join(' · ').toUpperCase()}</span>
-                </a>
-            ))}
-
-            <a class="draggable flower" href={url('/about')} style="top:640px; left:calc(50vw + 14vw);">
-                <span>hello! read about me</span>
-            </a>
-            <a class="draggable flower" href="#contact" style="top:380px; left:calc(50vw + 24vw);">
-                <span>say hello</span>
-            </a>
-        </div>
-
-        <div class="playground-box">
-            <div class="playground-text hero">
-                <h1 class="hero-name"><span>erica</span> <span>lam</span></h1>
-                <p class="hero-links">
-                    <a href="#work">see the work ↓</a>
-                    <a href={url(site.resume)}>résumé (pdf)</a>
-                    <a href={site.linkedin}>linkedin</a>
-                </p>
+    <main id="main">
+        <!-- 1. Hero: the text garden -->
+        <section class="hero" aria-labelledby="hero-name">
+            <div class="hero-text" data-hero-text>
+                <p class="label">✿ portfolio — 2026</p>
+                <h1 id="hero-name" class="hero-name">erica la<span class="tint">m</span></h1>
+                <p class="lead hero-tagline">mechanical engineering at ucla. medical devices, product design, and manufacturing.</p>
+                <div class="hero-actions">
+                    <Button href="#work">see work →</Button>
+                    <Button href="#contact" variant="outline">say hi</Button>
+                </div>
             </div>
-        </div>
+            <div class="hero-art">
+                <TextGarden />
+            </div>
+            <a class="scroll-cue" href="#about" aria-label="scroll to about">
+                <span class="braille" data-scroll-cue aria-hidden="true">⡇</span>
+                <span class="label" aria-hidden="true">scroll</span>
+            </a>
+        </section>
 
-    </section>
-
-    <main id="main" class="content">
-        <!-- Work -->
-        <section id="work">
-            <div class="folio-row"><span>Specimen Binder</span><span>p.01</span></div>
-            <h2 class="section-title">Selected work <svg class="doodle title-doodle" aria-hidden="true"><use href="#d-star"/></svg></h2>
-            <div class="project-grid">
-                {featured.map((project, i) => <ProjectCard project={project} index={i + 1} featured={i === 0 && featured.length % 2 === 1} />)}
+        <!-- 2. About -->
+        <section id="about" class="section">
+            <div class="container about">
+                <div class="about-media" data-reveal>
+                    <AsciiReveal piece="flourish" class="about-flourish" />
+                    <div class="portrait">
+                        <span class="label">‹ portrait ›</span>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <Heading text="a little about me" />
+                    <p class="lead" data-reveal>I'm a mechanical engineering student at UCLA and a Regents Scholar.</p>
+                    <p data-reveal>I've designed test fixtures and run process DOEs for a medical device company, cut a robot arm's mass with FEA, and machined aluminum parts to ±0.01 in. I'm looking for internships in medical devices, product design, and manufacturing.</p>
+                    <ul class="facts" data-reveal>
+                        <li class="tag">based in — los angeles</li>
+                        <li class="tag">currently — ucla, class of 2028</li>
+                        <li class="tag">focus — medical devices</li>
+                    </ul>
+                    <p data-reveal><a class="text-link" href={url('/about')}>more ✿</a></p>
+                </div>
             </div>
         </section>
 
-        <!-- Skills -->
-        <div class="divider" aria-hidden="true"><svg class="doodle"><use href="#d-petal"/></svg></div>
+        <!-- 3. Work -->
+        <section id="work" class="section">
+            <div class="container">
+                <div class="vine-divider" data-fit>
+                    <AsciiReveal piece="vine" rows={[0, 22]} class="vine-band" duration={1200} />
+                </div>
+                <Heading text="selected work" />
+                <div class="work-grid">
+                    {projects.map((project, i) => <WorkCard project={project} featured={featuredFirst && i === 0} />)}
+                </div>
+            </div>
+        </section>
 
-        <section id="skills">
-            <div class="folio-row"><span>Specimen Binder</span><span>p.02</span></div>
-            <h2 class="section-title">Skills <svg class="doodle title-doodle" aria-hidden="true"><use href="#d-sparkle"/></svg></h2>
-            <div class="skills-grid">
-                {skills.map((s) => (
-                    <div class="skill-card">
-                        <h3>{s.group}</h3>
-                        <ul class="pills">{s.items.map((i) => <li>{i}</li>)}</ul>
-                    </div>
-                ))}
+        <!-- 4. Contact -->
+        <section id="contact" class="section contact">
+            <div class="contact-lily" aria-hidden="true">
+                <pre class="ascii lily-base">{lilyTxt}</pre>
+                <pre class="ascii lily-petals">{petalTxt}</pre>
+            </div>
+            <div class="contact-inner">
+                <Heading text="let's talk" />
+                <p data-reveal>I'm looking for internships in medical devices, product design, and manufacturing. Email is the fastest way to reach me.</p>
+                <a class="contact-email" href={`mailto:${site.email}`} data-reveal>{site.email}</a>
+                <p class="contact-socials label" data-reveal>
+                    <a class="text-link" href={site.linkedin}>linkedin</a>
+                    <span aria-hidden="true">·</span>
+                    <a class="text-link" href={url(site.resume)}>résumé</a>
+                    <span aria-hidden="true">·</span>
+                    <button type="button" class="text-link copy" data-copy={site.email} data-note="copy-note">copy email</button>
+                </p>
+                <p class="label copy-note" id="copy-note" aria-live="polite"></p>
             </div>
         </section>
     </main>
 
-    <!-- Scrolling strip -->
-    <div class="logos" aria-hidden="true">
-        <div class="logos-slide">
-            {[0, 1].map(() => ['bow', 'gear', 'petal', 'bolt', 'star', 'spring', 'bearing', 'sparkle'].map((d, i) => (
-                <div class={`slide-tile ${['t-grid', 't-gingham', 't-blush', 't-sage'][i % 4]}`}><svg class="doodle"><use href={`#d-${d}`}/></svg></div>
-            )))}
-        </div>
-    </div>
-
-    <!-- Contact -->
-    <section id="contact" class="contact">
-        <div class="folio-row"><span>Specimen Binder</span><span>p.03</span></div>
-        <h2 class="section-title">say hello <svg class="doodle title-doodle" aria-hidden="true"><use href="#d-bow-filled"/></svg></h2>
-        <p>I'm looking for internships in medical devices, product design, and manufacturing. Email is the fastest way to reach me.</p>
-        <div class="contact-info">
-            <span class="washi" data-color="sage" style="top:-14px; left:-18px; --rot:-6deg;"></span>
-            <div class="contact-item"><h3>EMAIL</h3><p><button type="button" class="copy-email" data-email={site.email}>{site.email}</button></p></div>
-            <div class="contact-item"><h3>LINKEDIN</h3><p><a href={site.linkedin}>{site.linkedinLabel}</a></p></div>
-            <div class="contact-item"><h3>RÉSUMÉ</h3><p><a href={url(site.resume)}>download pdf</a></p></div>
-            <div class="contact-item"><h3>BASED IN</h3><p>{site.location}</p></div>
-        </div>
-        <p class="copied tolerance" id="copied" aria-live="polite"></p>
-    </section>
-
     <script>
-        import '../scripts/home.js';
+        const text = document.querySelector<HTMLElement>('[data-hero-text]');
+        const show = () => text?.classList.add('shown');
+        // the art leads; the text follows once the lily starts to bloom…
+        document.addEventListener('garden:text', show);
+        // …but never makes anyone wait: any interaction shows it straight away
+        ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => window.addEventListener(t, show, { once: true, passive: true }));
+        setTimeout(show, 6000);
+
+        // scroll cue: ⡇ ⡆ ⡄ ⡀ every 260ms
+        const cue = document.querySelector('[data-scroll-cue]');
+        const frames = ['⡇', '⡆', '⡄', '⡀'];
+        let f = 0;
+        if (cue && document.documentElement.dataset.motion !== 'reduced') setInterval(() => { cue.textContent = frames[(f = (f + 1) % 4)]; }, 260);
     </script>
 </Base>

@@ -1,6 +1,6 @@
 # Erica Lam: Mechanical Engineering Portfolio
 
-Static portfolio built with [Astro](https://astro.build). Visual style: the "Specimen Binder" (paper, blush vellum, sage, hand-drawn line work) on top of the draggable playground homepage.
+Static portfolio built with [Astro](https://astro.build). Visual design: **Floral ASCII**, specified in [`DESIGN.md`](DESIGN.md). The homepage hero is a text-garden animation (a braille flourish grows, becomes a vine, and gathers into an @-glyph lily). Fonts are Geist and Geist Mono only, and every colour lives in `src/styles/tokens.css`.
 
 ## Run it
 
@@ -24,6 +24,14 @@ npm run preview   # serve the built site
 3. Write the body under these headings: Problem & requirements · Design process · Analysis · Build & manufacturing · Testing & results · Reflection. Images in the body open in a lightbox on click.
 
 Anything in `‹ ›` is a placeholder. Replace them all before sharing the site.
+
+## The floral art
+
+```sh
+npm run art   # rebuilds src/art/art.json and src/art/raw/*.txt
+```
+
+The three pieces (flourish, vine, lily) are procedural placeholders drawn by `scripts/build-art.mjs`. To use Erica's originals, save them as `src/art/raw/<id>.original.txt` (braille for flourish/vine, `@` + spaces for the lily) and re-run `npm run art`.
 
 ## Other things to edit
 

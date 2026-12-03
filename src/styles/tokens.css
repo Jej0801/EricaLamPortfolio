@@ -21,6 +21,7 @@
     --texture-opacity: 0.035;
     --texture-blend: multiply;
     --art-glow: none;
+    --art-filter: none;
 
     /* type */
     --font-geist-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
@@ -80,6 +81,7 @@
     --texture-opacity: 0.05;
     --texture-blend: screen;
     --art-glow: 0 0 6px color-mix(in oklab, var(--blush) 35%, transparent);
+    --art-filter: drop-shadow(0 0 6px color-mix(in oklab, var(--blush) 35%, transparent));
 }
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -100,6 +102,7 @@
         --texture-opacity: 0.05;
         --texture-blend: screen;
         --art-glow: 0 0 6px color-mix(in oklab, var(--blush) 35%, transparent);
+    --art-filter: drop-shadow(0 0 6px color-mix(in oklab, var(--blush) 35%, transparent));
     }
 }
 

@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../data/site';
+
+interface Props { project: CollectionEntry<'projects'>; featured?: boolean }
+const { project, featured = false } = Astro.props;
+const p = project.data;
+const lead = p.results[0];
+const year = (p.date.match(/\d{4}/g) ?? [p.date]).pop();
+---
+<a class:list={['work-card', { featured }]} href={url(`/projects/${project.id}`)} data-reveal>
+    <div class="work-media" style={`view-transition-name: media-${project.id}`}>
+        {p.hero ? (
+            <Image src={p.hero.src} alt={p.hero.alt} widths={[480, 960]} sizes={featured ? '(min-width: 1024px) 31vw, 92vw' : '(min-width: 1024px) 30vw, 92vw'} />
+        ) : (
+            <div class="work-plate" aria-hidden="true">
+                {lead && <span class="plate-value">{lead.value}<span class="plate-unit">{lead.unit}</span></span>}
+                {lead && <span class="label plate-label">{lead.label}</span>}
+            </div>
+        )}
+    </div>
+    <div class="work-body">
+        <div class="work-title-row">
+            <h3 class="work-title">{p.title.toLowerCase()}</h3>
+            <span class="label work-meta"><time>{year}</time> · {p.roleShort ?? p.status}</span>
+        </div>
+        <span class="braille work-vine" aria-hidden="true">⠀⠤⠶⠤⠒⠉⠒⠤⠶⠤⠀⠤⠶⠤⠒⠉⠒⠤⠶⠤⠀⠤⠶⠤⠒⠉⠒⠤⠶⠤⠀</span>
+        <p class="work-desc">{p.summary}</p>
+        <ul class="tags" aria-label="skills">{p.tags.map((t) => <li class="tag">{t.toLowerCase()}</li>)}</ul>
+    </div>
+</a>

@@ -5,6 +5,7 @@ order: 1
 date: "‹Month Year – Month Year›"
 duration: "‹duration›"
 role: "‹role›"
+roleShort: "‹role›"
 team: "‹team size›"
 ownership:
   - "Mechanical design: lead-screw stage driving a rotary tool"

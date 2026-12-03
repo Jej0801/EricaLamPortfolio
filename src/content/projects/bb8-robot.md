@@ -5,6 +5,7 @@ order: 3
 date: "2025 – 2026"
 duration: "Oct 2025 – Jun 2026"
 role: "‹Mechanical lead for the internal arm›"
+roleShort: "arm design + fea"
 team: "3 cross-functional sub-teams"
 ownership:
   - "Weight and structural (FEA) analysis of the 3-DOF internal arm mechanism"

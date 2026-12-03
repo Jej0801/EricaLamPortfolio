@@ -1,0 +1,16 @@
+---
+// Lowercase Geist 300 heading; the final word is tinted --blush-deep at weight 200, followed by ✿.
+// Letters are wrapped so they can fade up on first view (screen readers get the plain aria-label).
+interface Props { text: string; as?: 'h1' | 'h2' | 'h3'; id?: string; class?: string }
+const { text, as: Tag = 'h2', id, class: cls } = Astro.props;
+const words = text.toLowerCase().trim().split(/\s+/);
+const last = words.pop()!;
+let i = 0;
+// letters are grouped per word (nowrap) so a heading never breaks mid-word
+const toWord = (w: string) => [...w].map((ch) => ({ ch, i: i++ }));
+const headWords = words.map(toWord);
+const lastWord = toWord(last);
+---
+<Tag class:list={['heading', cls]} id={id} aria-label={text.toLowerCase()} data-heading>
+    <span aria-hidden="true">{headWords.map((w) => <><span class="word">{w.map((l) => <span class="ltr" style={`--i:${l.i}`}>{l.ch}</span>)}</span>{' '}</>)}<span class="word hl">{lastWord.map((l) => <span class="ltr" style={`--i:${l.i}`}>{l.ch}</span>)}<span class="fl">✿</span></span></span>
+</Tag>

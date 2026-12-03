@@ -5,6 +5,7 @@ order: 2
 date: "Summer 2026"
 duration: "Jun – Aug 2026"
 role: "Mechanical Engineering Intern, Cerebrova KP Medical"
+roleShort: "intern"
 team: "‹team size›"
 ownership:
   - "Fixture design in SolidWorks and rapid prototyping with 3D printing (PrusaSlicer)"

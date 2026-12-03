@@ -11,6 +11,9 @@ Dec 2, 2026 · Niccolo Duina
 - Hero name is **"erica lam"**, Geist 200, last letter tinted.
 - Per-project pages (`/projects/<slug>`) and `/about` are **kept** and restyled to this spec. Work cards link to them.
 - Nav adds a `résumé` link (recruiter principle: résumé always one click away).
+- The full 160-col lily is used at every breakpoint: the placeholder has ~2.5k glyphs, already under the ~3.5k sm budget, and one grid keeps the hero box aspect stable. `lily-sm` stays in art.json for when real art is denser.
+- Hero text fades up at step 5 (5.3 s, "after the lily has started blooming" per §4 layout) and immediately on any scroll, key or tap, so recruiters never wait on the animation. Failsafe at 6 s.
+- Work cards show the project's lead result as a typographic plate until real photos are added.
 
 ---
 

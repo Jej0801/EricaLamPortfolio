@@ -16,6 +16,7 @@ const projects = defineCollection({
             date: z.string(), // e.g. "Fall 2026"
             duration: z.string(), // e.g. "10 weeks"
             role: z.string(),
+            roleShort: z.string().optional(), // shown on work cards next to the year, e.g. "intern"
             team: z.string().default('Solo'), // e.g. "Solo", "4 people", "3 sub-teams"
             // Exactly what YOU owned. Shown separately from team work.
             ownership: z.array(z.string()).min(1),

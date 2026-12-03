@@ -5,6 +5,7 @@ order: 5
 date: "Fall 2024"
 duration: "Oct – Nov 2024"
 role: "‹role›"
+roleShort: "‹role›"
 team: "‹team size›"
 ownership:
   - "Consumer product concept: a portable, coffee-machine-sized robotic arm"

@@ -5,6 +5,7 @@ order: 4
 date: "Fall 2026"
 duration: "Sep 2026 – present"
 role: "Solo machining project"
+roleShort: "solo"
 team: "Solo"
 ownership:
   - "3-axis CNC toolpaths in SolidCAM, plus tooling, feeds, and speeds"

@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../data/site';
+import SampleLabel from './SampleLabel.astro';
+
+interface Props { project: CollectionEntry<'projects'>; index: number; featured?: boolean }
+const { project, index, featured = false } = Astro.props;
+const p = project.data;
+---
+<article class:list={["project-card", { featured }]}>
+    <a class="card-link" href={url(`/projects/${project.id}`)}>
+        <div class="card-well" style={`view-transition-name: sample-${project.id}`}>
+            {p.hero
+                ? <Image src={p.hero.src} alt={p.hero.alt} widths={[400, 800]} sizes={featured ? "(max-width: 799px) 90vw, 40vw" : "(max-width: 799px) 90vw, 35vw"} />
+                : <svg class="doodle well-doodle" aria-hidden="true"><use href={`#d-${p.doodle}`}/></svg>}
+            {p.onObjectText && <span class="on-object" aria-hidden="true">{p.onObjectText}</span>}
+            <span class="card-open" aria-hidden="true">OPEN SAMPLE →</span>
+        </div>
+        <SampleLabel index={index} status={p.status} result={p.results[0]} />
+        <h3 class="card-title" style={`view-transition-name: title-${project.id}`}>{p.title}</h3>
+    </a>
+    <p class="card-summary">{p.summary}</p>
+    <ul class="project-tags" aria-label="skills">
+        {p.tags.map((t) => <li class="tag">{t}</li>)}
+    </ul>
+</article>

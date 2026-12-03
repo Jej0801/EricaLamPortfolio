@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../data/site';
+---
+<Base title="Not found">
+    <main id="main" class="content page-content not-found">
+        <div class="scrap-grid nf-scrap">
+            <span class="washi" data-color="blush" style="top:-12px; left:40%; --rot:-3deg;"></span>
+            <p class="meta">ERROR 404 · PART NOT FOUND</p>
+            <h1 class="about-title">This page isn't in the binder.</h1>
+            <p class="annotation">this part didn't pass inspection</p>
+            <p><a href={url('/')}>back to the homepage →</a></p>
+        </div>
+    </main>
+</Base>

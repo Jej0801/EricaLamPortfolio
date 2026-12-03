@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site, skills, url } from '../data/site';
+import { getProjects } from '../data/projects';
+
+const projects = await getProjects();
+const featured = projects.slice(0, 6);
+const [p1, p2, p3] = projects;
+
+// Draggable scraps in the playground link to the top three projects.
+const scraps = [
+    { p: p1, cls: 'scrap-grid', style: 'top:430px; left:calc(50vw - 41vw - 40px); width:220px; height:220px;', tape: 'sage', tapeStyle: 'top:-12px; left:60px; --rot:-4deg;' },
+    { p: p2, cls: 'scrap-gingham', style: 'top:96px; left:calc(50vw + 17vw); width:200px; height:200px;', tape: 'blush', tapeStyle: 'top:-12px; left:50px; --rot:3deg;' },
+    { p: p3, cls: 'round', style: 'top:690px; left:calc(50vw - 20vw - 100px); width:200px; height:200px;' },
+].filter((s) => s.p);
+---
+<Base home>
+    <!-- Playground hero: draggable stickers & cards around a glowing centre -->
+    <section id="home" class="playground" aria-label="Playground">
+        <div class="blob-field" aria-hidden="true">
+            <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+            <span class="blob b4"></span><span class="blob b5"></span><span class="blob b6"></span>
+        </div>
+        <div id="vein-field" class="vein-field" aria-hidden="true"></div>
+
+        <div class="background">
+            <div class="draggable sticker" style="top:140px; left:calc(50vw - 34vw);" aria-hidden="true">
+                <svg class="doodle"><use href="#d-bow-filled"/></svg></div>
+            <div class="draggable sticker" style="top:600px; left:calc(50vw + 32vw);" aria-hidden="true">
+                <svg class="doodle"><use href="#d-star-swirl"/></svg></div>
+            <div class="draggable sticker" style="top:820px; left:calc(50vw + 22vw);" aria-hidden="true">
+                <svg class="doodle"><use href="#d-spring"/></svg></div>
+            <div class="draggable sticker" style="top:720px; left:calc(50vw - 38vw);" aria-hidden="true">
+                <svg class="doodle"><use href="#d-gear"/></svg></div>
+
+            {scraps.map((s, i) => (
+                <a class={`draggable small-box ${s.cls}`} href={url(`/projects/${s.p.id}`)} style={s.style}>
+                    {s.tape && <span class="washi" data-color={s.tape} style={s.tapeStyle}></span>}
+                    <svg class="doodle box-doodle" aria-hidden="true"><use href={`#d-${s.p.data.doodle}`}/></svg>
+                    <span class="box-label">SAMPLE ({String(i + 1).padStart(2, '0')})</span>
+                    <span class="box-title">{s.p.data.title}</span>
+                    <span class="box-tag">{s.p.data.tags.slice(0, 2).join(' · ').toUpperCase()}</span>
+                </a>
+            ))}
+
+            <a class="draggable flower" href={url('/about')} style="top:640px; left:calc(50vw + 14vw);">
+                <span>hello! read about me</span>
+            </a>
+            <a class="draggable flower" href="#contact" style="top:380px; left:calc(50vw + 24vw);">
+                <span>say hello</span>
+            </a>
+        </div>
+
+        <div class="playground-box">
+            <div class="playground-text hero">
+                <h1 class="hero-name"><span>erica</span> <span>lam</span></h1>
+                <p class="hero-links">
+                    <a href="#work">see the work ↓</a>
+                    <a href={url(site.resume)}>résumé (pdf)</a>
+                    <a href={site.linkedin}>linkedin</a>
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <main id="main" class="content">
+        <!-- Work -->
+        <section id="work">
+            <div class="folio-row"><span>Specimen Binder</span><span>p.01</span></div>
+            <h2 class="section-title">Selected work <svg class="doodle title-doodle" aria-hidden="true"><use href="#d-star"/></svg></h2>
+            <div class="project-grid">
+                {featured.map((project, i) => <ProjectCard project={project} index={i + 1} featured={i === 0 && featured.length % 2 === 1} />)}
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <div class="divider" aria-hidden="true"><svg class="doodle"><use href="#d-petal"/></svg></div>
+
+        <section id="skills">
+            <div class="folio-row"><span>Specimen Binder</span><span>p.02</span></div>
+            <h2 class="section-title">Skills <svg class="doodle title-doodle" aria-hidden="true"><use href="#d-sparkle"/></svg></h2>
+            <div class="skills-grid">
+                {skills.map((s) => (
+                    <div class="skill-card">
+                        <h3>{s.group}</h3>
+                        <ul class="pills">{s.items.map((i) => <li>{i}</li>)}</ul>
+                    </div>
+                ))}
+            </div>
+        </section>
+    </main>
+
+    <!-- Scrolling strip -->
+    <div class="logos" aria-hidden="true">
+        <div class="logos-slide">
+            {[0, 1].map(() => ['bow', 'gear', 'petal', 'bolt', 'star', 'spring', 'bearing', 'sparkle'].map((d, i) => (
+                <div class={`slide-tile ${['t-grid', 't-gingham', 't-blush', 't-sage'][i % 4]}`}><svg class="doodle"><use href={`#d-${d}`}/></svg></div>
+            )))}
+        </div>
+    </div>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="folio-row"><span>Specimen Binder</span><span>p.03</span></div>
+        <h2 class="section-title">say hello <svg class="doodle title-doodle" aria-hidden="true"><use href="#d-bow-filled"/></svg></h2>
+        <p>I'm looking for internships in medical devices, product design, and manufacturing. Email is the fastest way to reach me.</p>
+        <div class="contact-info">
+            <span class="washi" data-color="sage" style="top:-14px; left:-18px; --rot:-6deg;"></span>
+            <div class="contact-item"><h3>EMAIL</h3><p><button type="button" class="copy-email" data-email={site.email}>{site.email}</button></p></div>
+            <div class="contact-item"><h3>LINKEDIN</h3><p><a href={site.linkedin}>{site.linkedinLabel}</a></p></div>
+            <div class="contact-item"><h3>RÉSUMÉ</h3><p><a href={url(site.resume)}>download pdf</a></p></div>
+            <div class="contact-item"><h3>BASED IN</h3><p>{site.location}</p></div>
+        </div>
+        <p class="copied tolerance" id="copied" aria-live="polite"></p>
+    </section>
+
+    <script>
+        import '../scripts/home.js';
+    </script>
+</Base>

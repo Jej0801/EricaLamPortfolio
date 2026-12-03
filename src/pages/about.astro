@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, url } from '../data/site';
+
+const experience = [
+    {
+        org: 'Cerebrova KP Medical',
+        role: 'Mechanical Engineering Intern',
+        place: 'Anaheim, CA',
+        when: 'Jun – Aug 2026',
+        points: [
+            'Designed and 3D printed a 1-DOF test fixture, cutting manual effort 50%.',
+            'Drew 2D drawings with GD&T and tolerance analysis to revise QMS quality-control procedures.',
+            'Ran a full-factorial DOE (10 trials) on resin-printing parameters for intracranial artery models; wrote test protocols and verification reports.',
+            'Designed a KiCAD PCB driving a stepper from an Arduino Nano, cutting production time 25%.',
+        ],
+        link: { href: url('/projects/medical-test-fixture'), label: 'see the project' },
+    },
+    {
+        org: 'Santa Monica Big Blue Bus',
+        role: 'Data Analyst',
+        place: 'Los Angeles, CA',
+        when: 'Sep 2025 – Jun 2026',
+        points: [
+            'Analyzed 208 route observations across 34 battery-electric buses to quantify climate-control performance and emissions reduction, supporting a projected $65M annual reduction in pollution damage.',
+            'Modeled future electrification and route feasibility in R from distance and drive-cycle data.',
+        ],
+    },
+    {
+        org: 'UCLA Institute for Carbon Management',
+        role: 'Undergraduate Researcher',
+        place: 'Los Angeles, CA',
+        when: 'Sep 2025 – Apr 2026',
+        points: [
+            'Tested Fe-ion extraction, thermal solutions, and membrane separation, tracking 30-minute cell voltage across 35 trials to isolate kinetic windows.',
+            'Prototyped zero-gap flow-cell and parallel-plate architectures with 3D CAD and machining to improve mass transport.',
+        ],
+    },
+];
+
+const coursework = ['Fluid Mechanics', 'Strength of Materials', 'Thermodynamics', 'Computational Fluid Dynamics', 'Manufacturing Processes', 'Mechanical Systems', 'Materials Science'];
+---
+<Base title="About" description={`About ${site.name}: ${site.identity}`}>
+    <main id="main" class="content page-content">
+        <section class="currently-box">
+            <div class="currently-text">
+                <div class="folio-row"><span>Specimen Binder</span><span>about</span></div>
+                <h1 class="about-title">Currently on the bench</h1>
+                <p><b>I'm Erica Lam, a mechanical engineering student at UCLA and a Regents Scholar.</b></p>
+                <p>I've designed test fixtures and run process DOEs for a medical device company, cut a robot arm's mass with <span class="highlighter">FEA</span>, and machined aluminum parts to ±0.01 in. I'm looking for internships in medical devices, product design, and manufacturing.</p>
+                <div class="chip-row">
+                    <span class="tolerance">medical devices</span>
+                    <span class="tolerance">product design</span>
+                    <span class="tolerance">manufacturing</span>
+                </div>
+                <p class="about-links">
+                    <a href={url(site.resume)}>résumé (pdf) →</a>
+                    <a href={url('/#work')}>see the work →</a>
+                </p>
+            </div>
+            <div class="currently-img">
+                <div class="scrap-photo placeholder-image">
+                    <span class="washi" data-color="blush" style="top:-12px; right:40px; --rot:5deg;"></span>
+                    <svg class="doodle" aria-hidden="true"><use href="#d-petal"/></svg>
+                    <span class="placeholder-label">‹ PHOTO OF ERICA IN THE SHOP ›</span>
+                </div>
+                <div class="vellum">
+                    <svg id="wordmark" class="wordmark" aria-hidden="true"></svg>
+                </div>
+                <p class="annotation margin-note" aria-hidden="true">that's me →</p>
+            </div>
+        </section>
+
+        <section class="about-section" aria-labelledby="edu">
+            <div class="folio-row"><span>Specimen Binder</span><span>education</span></div>
+            <h2 id="edu" class="section-title">Education</h2>
+            <div class="xp-card">
+                <div class="xp-head">
+                    <div>
+                        <h3 class="xp-org">University of California, Los Angeles</h3>
+                        <p class="xp-role">B.S. Mechanical Engineering</p>
+                    </div>
+                    <p class="meta xp-when">EXPECTED JUNE 2028<br>LOS ANGELES, CA</p>
+                </div>
+                <ul class="xp-points">
+                    <li>Regents Scholarship: merit award given to 1.5% of admitted UCLA applicants.</li>
+                </ul>
+                <ul class="pills" aria-label="Relevant coursework">{coursework.map((c) => <li>{c}</li>)}</ul>
+            </div>
+        </section>
+
+        <section class="about-section" aria-labelledby="xp">
+            <div class="folio-row"><span>Specimen Binder</span><span>experience</span></div>
+            <h2 id="xp" class="section-title">Experience</h2>
+            {experience.map((x) => (
+                <article class="xp-card">
+                    <div class="xp-head">
+                        <div>
+                            <h3 class="xp-org">{x.org}</h3>
+                            <p class="xp-role">{x.role}</p>
+                        </div>
+                        <p class="meta xp-when">{x.when.toUpperCase()}<br>{x.place.toUpperCase()}</p>
+                    </div>
+                    <ul class="xp-points">{x.points.map((pt) => <li>{pt}</li>)}</ul>
+                    {x.link && <p><a class="xp-link" href={x.link.href}>{x.link.label} →</a></p>}
+                </article>
+            ))}
+        </section>
+    </main>
+
+    <script>
+        import '../scripts/wordmark.js';
+    </script>
+</Base>

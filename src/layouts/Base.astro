@@ -1,0 +1,117 @@
+---
+import '../styles/global.css';
+import DoodleSprite from '../components/DoodleSprite.astro';
+import Intro from '../components/Intro.astro';
+import { site, url } from '../data/site';
+
+interface Props {
+    title?: string;
+    description?: string;
+    ogImage?: string; // absolute or site-relative path
+    home?: boolean;
+    ogType?: 'website' | 'article';
+}
+
+const { title, description = site.description, ogImage, home = false, ogType = 'website' } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · Mechanical Engineering Portfolio`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = new URL(ogImage ?? url('og.jpg'), Astro.site);
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script is:inline>
+        document.documentElement.classList.add('js');
+        // Opening sequence: homepage only, on first visit and on refresh, never with reduced motion.
+        (function () {
+            var seen = false;
+            try { seen = sessionStorage.getItem('intro-seen') === '1'; } catch (e) {}
+            var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            var reload = nav ? nav.type === 'reload' : false;
+            // First visit in a session, or a refresh: play. Clicking back to home from another page: don't.
+            if ((seen && !reload) || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro');
+        })();
+        setTimeout(() => document.documentElement.classList.add('reveal-all'), 2500);
+        window.addEventListener('pagereveal', (e) => {
+            if (e.viewTransition) document.documentElement.classList.add('reveal-all');
+        });
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{fullTitle}</title>
+    <meta name="description" content={description}>
+    <link rel="canonical" href={canonical}>
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')}>
+    <link rel="sitemap" href={url('sitemap-index.xml')}>
+
+    <meta property="og:type" content={ogType}>
+    <meta property="og:title" content={fullTitle}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={canonical}>
+    <meta property="og:image" content={og}>
+    <meta property="og:site_name" content={site.name}>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={fullTitle}>
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:image" content={og}>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,400&family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500&family=Nanum+Pen+Script&family=Pinyon+Script&display=swap" rel="stylesheet">
+</head>
+<body class={home ? 'is-home' : 'is-page'}>
+    {home && <Intro />}
+    <a class="skip-link" href="#main">skip to content</a>
+    <DoodleSprite />
+
+    <header class="header">
+        <a href={url('/')} class="logo-link" aria-label="Home">
+            <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+                <g class="logo-petals">
+                    <ellipse cx="50" cy="24" rx="13" ry="19"/>
+                    <ellipse cx="50" cy="24" rx="13" ry="19" transform="rotate(72 50 50)"/>
+                    <ellipse cx="50" cy="24" rx="13" ry="19" transform="rotate(144 50 50)"/>
+                    <ellipse cx="50" cy="24" rx="13" ry="19" transform="rotate(216 50 50)"/>
+                    <ellipse cx="50" cy="24" rx="13" ry="19" transform="rotate(288 50 50)"/>
+                </g>
+                <circle class="logo-heart" cx="50" cy="50" r="6"/>
+            </svg>
+        </a>
+        <div class="header-text">
+            <p class="site-name"><a href={url('/')}>ERICA LAM</a></p>
+            <p class="identity">{site.identity}</p>
+            <p class="header-links">
+                <a href={url(site.resume)}>résumé (pdf)</a>
+                <a href={site.linkedin} rel="me">linkedin</a>
+                <a href={`mailto:${site.email}`}>email</a>
+            </p>
+        </div>
+    </header>
+
+    <nav class="sidebar" aria-label="Main">
+        <a href={url('/#work')}>work <svg class="bow-glyph" aria-hidden="true"><use href="#d-bow"/></svg></a>
+        <a href={url('/about')}>about <svg class="bow-glyph" aria-hidden="true"><use href="#d-bow"/></svg></a>
+        <a href={url(site.resume)}>résumé <svg class="bow-glyph" aria-hidden="true"><use href="#d-bow"/></svg></a>
+        <a href={url('/#contact')}>say hello <svg class="bow-glyph" aria-hidden="true"><use href="#d-bow"/></svg></a>
+    </nav>
+
+    <slot />
+
+    <footer>
+        <span>© {new Date().getFullYear()} ERICA LAM</span>
+        <span class="footer-doodles" aria-hidden="true">
+            <svg class="doodle"><use href="#d-bow"/></svg><svg class="doodle"><use href="#d-star"/></svg>
+            <svg class="doodle"><use href="#d-gear"/></svg><svg class="doodle"><use href="#d-sparkle"/></svg>
+            <svg class="doodle"><use href="#d-spring"/></svg>
+        </span>
+        <span>BUILT WITH CARE &amp; TOLERANCES ±0.02</span>
+    </footer>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="pearl pearl-cursor" aria-hidden="true"></div>
+
+    <script>
+        import '../scripts/site.js';
+    </script>
+</body>
+</html>

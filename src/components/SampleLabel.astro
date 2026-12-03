@@ -1,0 +1,18 @@
+---
+// Catalogue caption: "Sample (01)" on the left, status + headline number on the right.
+interface Props {
+    index: number;
+    status: 'in progress' | 'prototype' | 'tested' | 'shipped';
+    result?: { value: string; unit: string; label: string };
+}
+const { index, status, result } = Astro.props;
+const labels = { 'in progress': 'In Progress', prototype: 'Prototype', tested: 'Tested', shipped: 'Shipped' };
+const cls = status.replace(' ', '-');
+---
+<div class="sample-label">
+    <span>Sample ({String(index).padStart(2, '0')})</span>
+    <span class="sample-status">
+        <span class={`status ${cls}`}><i class="pearl" aria-hidden="true"></i>{labels[status]}</span>
+        {result && <span class="metric">{result.value}{result.unit === '%' ? '%' : result.unit ? ` ${result.unit}` : ''} <span class="metric-label">{result.label}</span></span>}
+    </span>
+</div>

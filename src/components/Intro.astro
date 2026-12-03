@@ -1,0 +1,49 @@
+---
+// Opening sequence for the homepage: petal logo draws on, the name settles,
+// then a vellum sheet lifts away. ~2s, on first visit and on refresh, skippable, and
+// skipped entirely for reduced motion (decided in <head> before first paint).
+---
+<div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-sheet">
+        <span class="intro-blob ib1"></span><span class="intro-blob ib2"></span><span class="intro-blob ib3"></span>
+        <div class="intro-center">
+            <svg class="intro-logo" viewBox="0 0 100 100">
+                <g class="intro-petals">
+                    <ellipse pathLength="1" cx="50" cy="24" rx="13" ry="19"/>
+                    <ellipse pathLength="1" cx="50" cy="24" rx="13" ry="19" transform="rotate(72 50 50)"/>
+                    <ellipse pathLength="1" cx="50" cy="24" rx="13" ry="19" transform="rotate(144 50 50)"/>
+                    <ellipse pathLength="1" cx="50" cy="24" rx="13" ry="19" transform="rotate(216 50 50)"/>
+                    <ellipse pathLength="1" cx="50" cy="24" rx="13" ry="19" transform="rotate(288 50 50)"/>
+                </g>
+                <circle class="intro-heart" cx="50" cy="50" r="6"/>
+            </svg>
+            <p class="intro-name">erica lam</p>
+            <p class="intro-def">SPECIMEN BINDER · MECHANICAL ENGINEERING</p>
+            <span class="intro-rule"><span></span></span>
+        </div>
+        <p class="intro-skip">CLICK OR PRESS ANY KEY TO SKIP</p>
+    </div>
+</div>
+
+<script is:inline>
+    (function () {
+        var root = document.documentElement;
+        var intro = document.getElementById('intro');
+        if (!intro || root.classList.contains('no-intro')) { if (intro) intro.remove(); return; }
+        try { sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
+        var done = false;
+        function finish() {
+            if (done) return;
+            done = true;
+            root.classList.add('intro-out');
+            setTimeout(function () {
+                intro.remove();
+                root.classList.remove('intro-playing', 'intro-out');
+            }, 760);
+            ['click', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { window.removeEventListener(t, finish); });
+        }
+        root.classList.add('intro-playing');
+        setTimeout(finish, 2100);
+        ['click', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { window.addEventListener(t, finish, { passive: true }); });
+    })();
+</script>

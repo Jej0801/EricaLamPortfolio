@@ -1,0 +1,146 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SampleLabel from '../../components/SampleLabel.astro';
+import { url } from '../../data/site';
+import { getProjects } from '../../data/projects';
+
+export async function getStaticPaths() {
+    const projects = await getProjects();
+    return projects.map((project, i) => ({
+        params: { slug: project.id },
+        props: { project, index: i + 1, prev: projects[i - 1], next: projects[i + 1] },
+    }));
+}
+
+const { project, index, prev, next } = Astro.props;
+const p = project.data;
+const { Content, headings } = await render(project);
+const sections = headings.filter((h) => h.depth === 2);
+const og = p.hero ? (await getImage({ src: p.hero.src, width: 1200, height: 630, fit: 'cover', format: 'png' })).src : undefined;
+const no = String(index).padStart(2, '0');
+const statusLabel = { 'in progress': 'In progress', prototype: 'Prototype', tested: 'Tested', shipped: 'Shipped' }[p.status];
+---
+<Base title={p.title} description={p.summary} ogImage={og} ogType="article">
+    <main id="main" class="project-page">
+        <div class="folio-row"><span>Sample ({no}) · {p.title}</span><span>p.{no}</span></div>
+
+        <!-- 1. Title + one-line outcome -->
+        <header class="project-head">
+            <h1 class="project-title" style={`view-transition-name: title-${project.id}`}>{p.title}</h1>
+            <p class="project-summary">{p.summary}</p>
+            {p.results.length > 0 && (
+                <dl class="results-row">
+                    {p.results.map((r) => (
+                        <div class="result">
+                            <dt class="meta">{r.label}</dt>
+                            <dd><span class="result-value">{r.value}</span> <span class="result-unit">{r.unit}</span></dd>
+                        </div>
+                    ))}
+                </dl>
+            )}
+        </header>
+
+        <div class="project-top">
+            <!-- 2. Hero visual -->
+            <figure class="hero-figure zoomable" style={`view-transition-name: sample-${project.id}`}>
+                {p.hero ? (
+                    <Image src={p.hero.src} alt={p.hero.alt} widths={[800, 1400, 2000]} sizes="(max-width: 799px) 92vw, 60vw" loading="eager" />
+                ) : (
+                    <div class="hero-placeholder">
+                        <svg class="doodle" aria-hidden="true"><use href={`#d-${p.doodle}`}/></svg>
+                        <span class="placeholder-label">‹ HERO PHOTO OR CAD RENDER ›</span>
+                    </div>
+                )}
+                <figcaption class="meta">{p.hero ? p.hero.caption : 'FIG. 01 · add a hero image in the frontmatter'}</figcaption>
+            </figure>
+
+            <!-- 3. Quick facts -->
+            <aside class="quick-facts" aria-label="Quick facts">
+                <span class="washi" data-color="sage" style="top:-13px; left:-16px; --rot:-6deg;"></span>
+                <SampleLabel index={index} status={p.status} />
+                <dl class="facts">
+                    <dt>ROLE</dt><dd>{p.role}</dd>
+                    <dt>TEAM</dt><dd>{p.team}</dd>
+                    <dt>WHEN</dt><dd>{p.date} · {p.duration}</dd>
+                    <dt>STATUS</dt><dd>{statusLabel}</dd>
+                    <dt>TOOLS</dt><dd>{p.tools.join(' · ')}</dd>
+                </dl>
+                <div class="ownership">
+                    <h2 class="facts-head">What I owned</h2>
+                    <ul>{p.ownership.map((o) => <li>{o}</li>)}</ul>
+                    {p.teamContributions.length > 0 && (
+                        <>
+                            <h2 class="facts-head">Team contributions</h2>
+                            <ul class="team-list">{p.teamContributions.map((o) => <li>{o}</li>)}</ul>
+                        </>
+                    )}
+                </div>
+                {p.downloads.length > 0 && (
+                    <div class="downloads">
+                        <h2 class="facts-head">Downloads</h2>
+                        <ul>{p.downloads.map((d) => <li><a href={d.href.startsWith('http') ? d.href : url(d.href)} download>{d.label} ↓</a></li>)}</ul>
+                    </div>
+                )}
+            </aside>
+        </div>
+
+        {p.confidential && (
+            <p class="confidential meta">Company work. Shown with sanitized descriptions and generic renders. Details available on request.</p>
+        )}
+
+        {(p.video || p.model) && (
+            <div class="media-row">
+                {p.video && (
+                    <figure class="media-figure">
+                        <video src={url(p.video.src)} poster={p.video.poster && url(p.video.poster)} muted loop playsinline autoplay preload="none"></video>
+                        <figcaption class="meta">{p.video.caption}</figcaption>
+                    </figure>
+                )}
+                {p.model && (
+                    <figure class="media-figure">
+                        <model-viewer data-src={url(p.model.src)} poster={p.model.poster && url(p.model.poster)} alt={p.model.alt} camera-controls loading="lazy" reveal="auto" shadow-intensity="0.4" exposure="1.05"></model-viewer>
+                        <figcaption class="meta">3D MODEL · drag to rotate · {p.model.alt}</figcaption>
+                    </figure>
+                )}
+            </div>
+        )}
+
+        <!-- 4–9: Problem → Design → Analysis → Build → Testing → Reflection (from Markdown) -->
+        <div class="project-body">
+            {sections.length > 0 && (
+                <nav class="toc" aria-label="On this page">
+                    <p class="meta">ON THIS PAGE</p>
+                    <ol>{sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+                </nav>
+            )}
+            <article class="prose">
+                <Content />
+            </article>
+        </div>
+
+        <div class="divider" aria-hidden="true"><svg class="doodle"><use href="#d-petal"/></svg></div>
+
+        <nav class="project-pager" aria-label="More projects">
+            {prev ? <a href={url(`/projects/${prev.id}`)}><span class="meta">← PREVIOUS SAMPLE</span><span class="pager-title">{prev.data.title}</span></a> : <span></span>}
+            {next ? <a class="next" href={url(`/projects/${next.id}`)}><span class="meta">NEXT SAMPLE →</span><span class="pager-title">{next.data.title}</span></a> : <a class="next" href={url('/#work')}><span class="meta">ALL WORK →</span><span class="pager-title">Back to the binder</span></a>}
+        </nav>
+    </main>
+
+    {p.model && (
+        <script>
+            // Load <model-viewer> only when the viewer scrolls near the viewport.
+            const mv = document.querySelector('model-viewer');
+            if (mv) {
+                const io = new IntersectionObserver(async (entries) => {
+                    if (!entries.some((e) => e.isIntersecting)) return;
+                    io.disconnect();
+                    await import(/* @vite-ignore */ 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js');
+                    mv.setAttribute('src', mv.dataset.src);
+                }, { rootMargin: '400px' });
+                io.observe(mv);
+            }
+        </script>
+    )}
+</Base>

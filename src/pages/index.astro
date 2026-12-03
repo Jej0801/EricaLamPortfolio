@@ -5,6 +5,8 @@ import Heading from '../components/Heading.astro';
 import Button from '../components/Button.astro';
 import AsciiReveal from '../components/AsciiReveal.astro';
 import WorkCard from '../components/WorkCard.astro';
+import BlobField from '../components/BlobField.astro';
+import Washi from '../components/Washi.astro';
 import { site, url } from '../data/site';
 import { getProjects } from '../data/projects';
 import art from '../art/art.json';
@@ -23,6 +25,10 @@ const petalTxt = petalGrid.map((r) => r.join('').replace(/\s+$/, '')).join('\n')
     <main id="main">
         <!-- 1. Hero: the text garden -->
         <section class="hero" aria-labelledby="hero-name">
+            <BlobField />
+            <svg class="doodle sticker s-bow" aria-hidden="true"><use href="#d-bow-filled"/></svg>
+            <svg class="doodle sticker s-star" aria-hidden="true"><use href="#d-star-swirl"/></svg>
+            <svg class="doodle sticker s-spark" aria-hidden="true"><use href="#d-sparkle"/></svg>
             <div class="hero-text" data-hero-text>
                 <p class="label">✿ portfolio — 2026</p>
                 <h1 id="hero-name" class="hero-name">erica la<span class="tint">m</span></h1>
@@ -46,7 +52,8 @@ const petalTxt = petalGrid.map((r) => r.join('').replace(/\s+$/, '')).join('\n')
             <div class="container about">
                 <div class="about-media" data-reveal>
                     <AsciiReveal piece="flourish" class="about-flourish" />
-                    <div class="portrait">
+                    <div class="portrait scrap-gingham">
+                        <Washi color="blush" variant={2} rot={4} style="top:-12px; right:28%;" />
                         <span class="label">‹ portrait ›</span>
                     </div>
                 </div>
@@ -72,19 +79,21 @@ const petalTxt = petalGrid.map((r) => r.join('').replace(/\s+$/, '')).join('\n')
                 </div>
                 <Heading text="selected work" />
                 <div class="work-grid">
-                    {projects.map((project, i) => <WorkCard project={project} featured={featuredFirst && i === 0} />)}
+                    {projects.map((project, i) => <WorkCard project={project} index={i} featured={featuredFirst && i === 0} />)}
                 </div>
             </div>
         </section>
 
         <!-- 4. Contact -->
         <section id="contact" class="section contact">
+            <BlobField variant="contact" />
             <div class="contact-lily" aria-hidden="true">
                 <pre class="ascii lily-base">{lilyTxt}</pre>
                 <pre class="ascii lily-petals">{petalTxt}</pre>
             </div>
             <div class="contact-inner">
                 <Heading text="let's talk" />
+                <svg class="doodle contact-bow" aria-hidden="true"><use href="#d-bow"/></svg>
                 <p data-reveal>I'm looking for internships in medical devices, product design, and manufacturing. Email is the fastest way to reach me.</p>
                 <a class="contact-email" href={`mailto:${site.email}`} data-reveal>{site.email}</a>
                 <p class="contact-socials label" data-reveal>

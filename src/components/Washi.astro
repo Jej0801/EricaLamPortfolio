@@ -1,0 +1,6 @@
+---
+// A strip of washi tape with torn ends. Three edge variants so neighbouring tapes never match.
+interface Props { color?: 'sage' | 'blush'; variant?: 1 | 2 | 3; rot?: number; style?: string; class?: string }
+const { color = 'sage', variant = 1, rot = -3, style = '', class: cls } = Astro.props;
+---
+<span class:list={['washi', `washi-${color}`, `washi-v${variant}`, cls]} style={`--rot:${rot}deg;${style}`} aria-hidden="true"></span>

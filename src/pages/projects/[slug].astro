@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import AsciiReveal from '../../components/AsciiReveal.astro';
+import Washi from '../../components/Washi.astro';
 import { url } from '../../data/site';
 import { getProjects } from '../../data/projects';
 
@@ -49,7 +50,7 @@ const last = words.pop();
                 {p.hero ? (
                     <Image src={p.hero.src} alt={p.hero.alt} widths={[800, 1400, 2000]} sizes="(min-width: 1024px) 40vw, 92vw" loading="eager" />
                 ) : (
-                    <div class="hero-plate">
+                    <div class="hero-plate scrap-grid">
                         <span class="label">‹ hero photo or cad render ›</span>
                     </div>
                 )}
@@ -57,7 +58,8 @@ const last = words.pop();
             </figure>
 
             <!-- 3. Quick facts -->
-            <aside class="facts-card" aria-label="Quick facts">
+            <aside class="facts-card vellum" aria-label="Quick facts">
+                <Washi color="sage" variant={1} rot={-6} style="top:-12px; left:-14px;" />
                 <dl class="facts-list">
                     <dt class="label">role</dt><dd>{p.role}</dd>
                     <dt class="label">team</dt><dd>{p.team}</dd>

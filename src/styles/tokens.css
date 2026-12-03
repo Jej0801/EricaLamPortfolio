@@ -23,6 +23,26 @@
     --art-glow: none;
     --art-filter: none;
 
+    /* kawaii layer (Specimen Binder): fuller pinks and greens, paper scraps, pearl */
+    --blush-soft: #F4D8DB;
+    --blush-wash: #FAEBEC;
+    --sage-soft: #D9E7C8;
+    --sage-wash: #E9F0DF;
+    --chartreuse: #8FD46B;
+    --grid-line: #E7E3EC;
+    --grid-line-major: #D9D3E0;
+    --gingham: rgb(236 196 201 / 0.45);
+    --washi-sage: rgb(217 231 200 / 0.82);
+    --washi-blush: rgb(236 196 201 / 0.8);
+    --vellum: rgb(243 207 211 / 0.74);
+    --vellum-edge: rgb(226 178 186 / 0.55);
+    --fold-light: rgb(255 255 255 / 0.45);
+    --fold-dark: rgb(120 80 90 / 0.06);
+    --blob-opacity: 0.6;
+    --pearl: conic-gradient(from var(--pearl-angle, 210deg) at 38% 34%, #FFFFFF 0deg, #F6E3EE 60deg, #E2F4E4 130deg, #E6E4F8 200deg, #FFF6DE 260deg, #F3DDE9 320deg, #FFFFFF 360deg);
+    --pearl-spec: radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.95) 0 9%, transparent 22%);
+    --pearl-shade: inset -2px -3px 6px rgb(190 170 200 / 0.35), inset 2px 2px 4px rgb(255 255 255 / 0.9);
+
     /* type */
     --font-geist-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
     --font-geist-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
@@ -82,6 +102,22 @@
     --texture-blend: screen;
     --art-glow: 0 0 6px color-mix(in oklab, var(--blush) 35%, transparent);
     --art-filter: drop-shadow(0 0 6px color-mix(in oklab, var(--blush) 35%, transparent));
+
+    --blush-soft: #4A3238;
+    --blush-wash: #33262B;
+    --sage-soft: #34402F;
+    --sage-wash: #2A3127;
+    --chartreuse: #8FD46B;
+    --grid-line: #2E282D;
+    --grid-line-major: #3A3239;
+    --gingham: rgb(227 169 175 / 0.14);
+    --washi-sage: rgb(157 174 142 / 0.45);
+    --washi-blush: rgb(227 169 175 / 0.45);
+    --vellum: rgb(227 169 175 / 0.16);
+    --vellum-edge: rgb(227 169 175 / 0.3);
+    --fold-light: rgb(255 255 255 / 0.06);
+    --fold-dark: rgb(0 0 0 / 0.2);
+    --blob-opacity: 0.22;
 }
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -102,7 +138,23 @@
         --texture-opacity: 0.05;
         --texture-blend: screen;
         --art-glow: 0 0 6px color-mix(in oklab, var(--blush) 35%, transparent);
-    --art-filter: drop-shadow(0 0 6px color-mix(in oklab, var(--blush) 35%, transparent));
+        --art-filter: drop-shadow(0 0 6px color-mix(in oklab, var(--blush) 35%, transparent));
+
+        --blush-soft: #4A3238;
+        --blush-wash: #33262B;
+        --sage-soft: #34402F;
+        --sage-wash: #2A3127;
+        --chartreuse: #8FD46B;
+        --grid-line: #2E282D;
+        --grid-line-major: #3A3239;
+        --gingham: rgb(227 169 175 / 0.14);
+        --washi-sage: rgb(157 174 142 / 0.45);
+        --washi-blush: rgb(227 169 175 / 0.45);
+        --vellum: rgb(227 169 175 / 0.16);
+        --vellum-edge: rgb(227 169 175 / 0.3);
+        --fold-light: rgb(255 255 255 / 0.06);
+        --fold-dark: rgb(0 0 0 / 0.2);
+        --blob-opacity: 0.22;
     }
 }
 

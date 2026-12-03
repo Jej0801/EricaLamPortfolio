@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Heading from '../components/Heading.astro';
 import AsciiReveal from '../components/AsciiReveal.astro';
+import Washi from '../components/Washi.astro';
 import { site, url } from '../data/site';
 
 const experience = [
@@ -47,7 +48,7 @@ const coursework = ['Fluid Mechanics', 'Strength of Materials', 'Thermodynamics'
         <section class="about about-intro section">
             <div class="about-media" data-reveal>
                 <AsciiReveal piece="flourish" class="about-flourish" />
-                <div class="portrait"><span class="label">‹ portrait ›</span></div>
+                <div class="portrait scrap-gingham"><Washi color="blush" variant={2} rot={4} style="top:-12px; right:28%;" /><span class="label">‹ portrait ›</span></div>
             </div>
             <div class="about-text">
                 <Heading as="h1" text="a little about me" />

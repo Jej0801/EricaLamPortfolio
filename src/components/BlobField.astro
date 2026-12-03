@@ -1,0 +1,9 @@
+---
+// Soft painterly pink + green blobs (Specimen Binder), drifting slowly behind a section.
+interface Props { variant?: 'hero' | 'contact' }
+const { variant = 'hero' } = Astro.props;
+---
+<div class:list={['blobs', `blobs-${variant}`]} aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <span class="blob b4"></span><span class="blob b5"></span>
+</div>

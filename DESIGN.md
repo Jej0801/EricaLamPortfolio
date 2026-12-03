@@ -17,6 +17,14 @@ Dec 2, 2026 · Niccolo Duina
 
 ---
 
+## 0. Combined direction (Dec 2, 2026)
+The site combines this Floral ASCII spec with the earlier **Specimen Binder** kawaii layer. The text-garden lily hero stays exactly as specified; around it:
+- Fuller pinks and greens: `--blush-soft`, `--blush-wash`, `--sage-soft`, `--sage-wash` (tokens.css), soft drifting blush/sage blobs behind the hero and contact.
+- Paper details: washi tape with torn ends, gingham / grid-paper / sage / pink scraps behind work-card plates and the portrait, pink vellum with fold creases for the project quick-facts card.
+- A pearl cursor dot, and a few hand-drawn doodles (bow, star, sparkle) that draw themselves on. These relax §1's "no mascots / curated glyphs only" rule on purpose.
+- Tags alternate sage and blush; heading ✿ marks are sage, the tinted last word stays pink.
+- Fonts stay Geist + Geist Mono only.
+
 ## 1. Overview & creative direction
 The site is built around one hero piece: three floral drawings made of text characters (a braille-dot flourish, a braille-dot vine with blossoms, and a dense @-glyph lily) that draw themselves in, breathe, and morph into each other. Everything else borrows from that piece: dot textures, hairline vines, and type that feels typed.
 

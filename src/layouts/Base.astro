@@ -4,6 +4,7 @@ import '../styles/site.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import PageEdges from '../components/PageEdges.astro';
+import DoodleSprite from '../components/DoodleSprite.astro';
 import { site, url } from '../data/site';
 
 interface Props {
@@ -54,6 +55,7 @@ const og = new URL(ogImage ?? url('og.jpg'), Astro.site);
 </head>
 <body class={home ? 'is-home' : 'is-page'}>
     <a class="skip-link" href="#main">skip to content</a>
+    <DoodleSprite />
     <Nav home={home} />
     <PageEdges />
     <slot />

@@ -102,15 +102,72 @@ const external = (h: string) => h.startsWith('http');
             )}
         </section>
 
+        {p.deck && (
+            <figure class="deck" id="slides" data-deck data-stops={JSON.stringify(p.deck.stops)}>
+                <video class="deck-video" src={url(p.deck.video)} poster={p.deck.poster && url(p.deck.poster)} muted playsinline preload="auto" tabindex="0"
+                    aria-label={`${p.deck.caption}, ${p.deck.stops.length} slides. Use the arrow keys or buttons to step through.`}></video>
+                <figcaption class="deck-bar">
+                    <span class="label">{p.deck.caption} · click a slide to advance</span>
+                    <span class="deck-nav">
+                        <button type="button" class="deck-btn" data-step="-1" aria-label="Previous slide">←</button>
+                        <span class="label deck-count" aria-live="polite"><span data-deck-n>1</span> / {p.deck.stops.length}</span>
+                        <button type="button" class="deck-btn" data-step="1" aria-label="Next slide">→</button>
+                        <button type="button" class="deck-btn" data-play aria-label="Play the whole presentation">▶</button>
+                    </span>
+                </figcaption>
+            </figure>
+        )}
+
         {(p.video || p.model) && (
             <div class="media-row">
                 {p.video && (
                     <figure class="media-figure" id="demo">
-                        <video src={url(p.video.src)} poster={p.video.poster && url(p.video.poster)} muted loop playsinline autoplay controls preload="metadata"></video>
+                        <video src={url(p.video.src) + (p.video.start ? `#t=${p.video.start}` : '')} poster={p.video.poster && url(p.video.poster)} muted loop playsinline autoplay controls preload="metadata"></video>
                         <figcaption class="label">{p.video.caption}</figcaption>
                     </figure>
                 )}
-                {p.model && (
+                {p.deck && (
+        <script>
+            // Presenter-style stepping through the exported deck video: "next" plays the slide's
+            // Morph transition + builds and stops on the finished slide; "back" jumps straight there.
+            document.querySelectorAll<HTMLElement>('[data-deck]').forEach((deck) => {
+                const v = deck.querySelector<HTMLVideoElement>('video')!;
+                const stops: number[] = JSON.parse(deck.dataset.stops!);
+                const n = deck.querySelector<HTMLElement>('[data-deck-n]')!;
+                const playBtn = deck.querySelector<HTMLButtonElement>('[data-play]')!;
+                let target: number | null = null; // stop we are playing towards; null = free play
+                const slideAt = (t: number) => { const i = stops.findIndex((s) => t <= s + 0.05); return i < 0 ? stops.length - 1 : i; };
+                const show = () => { n.textContent = String(slideAt(v.currentTime) + 1); playBtn.textContent = !v.paused && target === null ? '❚❚' : '▶'; };
+                const tick = () => {
+                    if (target !== null && v.currentTime >= stops[target] - 0.02) { v.pause(); v.currentTime = stops[target]; target = null; }
+                    show();
+                    if (!v.paused) requestAnimationFrame(tick);
+                };
+                const go = (dir: number) => {
+                    const cur = target ?? slideAt(v.currentTime);
+                    const i = Math.max(0, Math.min(stops.length - 1, cur + dir));
+                    if (dir < 0 || i === cur) { v.pause(); target = null; v.currentTime = stops[i]; show(); return; }
+                    target = i; v.play().then(() => requestAnimationFrame(tick)).catch(() => { v.currentTime = stops[i]; target = null; show(); });
+                };
+                v.addEventListener('loadedmetadata', () => { if (v.currentTime < stops[0]) v.currentTime = stops[0]; show(); }, { once: true });
+                v.addEventListener('click', () => go(1));
+                v.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); }
+                    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+                });
+                deck.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.step))));
+                playBtn.addEventListener('click', () => {
+                    target = null;
+                    if (v.paused) { if (v.ended || v.currentTime >= stops[stops.length - 1]) v.currentTime = 0; v.play().then(() => requestAnimationFrame(tick)); }
+                    else v.pause();
+                    show();
+                });
+                v.addEventListener('pause', show);
+                v.addEventListener('seeked', show);
+            });
+        </script>
+    )}
+    {p.model && (
                     <figure class="media-figure">
                         <model-viewer data-src={url(p.model.src)} poster={p.model.poster && url(p.model.poster)} alt={p.model.alt} camera-controls loading="lazy" reveal="auto" shadow-intensity="0" exposure="1.05"></model-viewer>
                         <figcaption class="label">3d model · drag to rotate · {p.model.alt}</figcaption>

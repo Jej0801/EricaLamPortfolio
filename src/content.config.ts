@@ -36,7 +36,10 @@ const projects = defineCollection({
             onObjectText: z.string().max(60).optional(),
             doodle: z.enum(['gear', 'bearing', 'spring', 'bolt', 'star', 'bow']).default('gear'),
             model: z.object({ src: z.string(), poster: z.string().optional(), alt: z.string() }).optional(),
-            video: z.object({ src: z.string(), poster: z.string().optional(), caption: z.string() }).optional(),
+            video: z.object({ src: z.string(), poster: z.string().optional(), caption: z.string(), start: z.number().optional() }).optional(),
+            // A slide deck exported from PowerPoint as a video (so Morph transitions and builds play as designed).
+            // stops: the time (s) at which each slide has finished animating in, one per slide, in order.
+            deck: z.object({ video: z.string(), poster: z.string().optional(), stops: z.array(z.number()).min(1), caption: z.string() }).optional(),
             downloads: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
             // Links to the project's own material (CAD, report, slides, video, repo), shown under "links".
             links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),

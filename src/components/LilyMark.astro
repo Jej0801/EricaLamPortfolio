@@ -7,8 +7,8 @@ const { height = 36, class: cls } = Astro.props;
 const tone = ['stem', 'leaf', 'petal', 'center'];
 const h = typeof height === 'number' ? `${height}px` : height;
 ---
-<svg class:list={['lily-mark', cls]} viewBox={`0 0 ${mark.w} ${mark.h}`} style={`height:${h}; aspect-ratio:${mark.w} / ${mark.h}`} aria-hidden="true">
-    {mark.dots.map(([x, y, t, d]) => <circle class={tone[t]} cx={x + 0.5} cy={y + 0.5} r="0.42" style={`--d:${d}ms`} />)}
+<svg class:list={['lily-mark', cls]} shape-rendering="geometricPrecision" viewBox={`0 0 ${mark.w} ${mark.h}`} style={`height:${h}; aspect-ratio:${mark.w} / ${mark.h}`} aria-hidden="true">
+    {mark.dots.map(([x, y, t, d]) => <circle class={tone[t]} cx={x + 0.5} cy={y + 0.5} r="0.36" style={`--d:${d}ms`} />)}
 </svg>
 
 <style>
@@ -22,7 +22,7 @@ const h = typeof height === 'number' ? `${height}px` : height;
         .lily-mark circle {
             transform-box: fill-box;
             transform-origin: center;
-            animation: mark-stitch 360ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--d) both;
+            animation: mark-stitch 320ms cubic-bezier(0.22, 1, 0.36, 1) var(--d) both;
         }
     }
     :global(html[data-motion='reduced']) .lily-mark circle { animation: none; }

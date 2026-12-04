@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Heading from '../components/Heading.astro';
 import AsciiReveal from '../components/AsciiReveal.astro';
 import Washi from '../components/Washi.astro';
+import { Image } from 'astro:assets';
+import headshot from '../assets/headshot.jpg';
 import { site, url } from '../data/site';
 
 const experience = [
@@ -48,7 +50,7 @@ const coursework = ['Fluid Mechanics', 'Strength of Materials', 'Thermodynamics'
         <section class="about about-intro section">
             <div class="about-media" data-reveal>
                 <AsciiReveal piece="flourish" class="about-flourish" />
-                <div class="portrait scrap-gingham"><Washi color="blush" variant={2} rot={4} style="top:-12px; right:28%;" /><span class="label">‹ portrait ›</span></div>
+                <div class="portrait scrap-gingham"><Washi color="blush" variant={2} rot={4} style="top:-12px; right:28%;" /><Image src={headshot} alt="Erica Lam" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 40vw, 90vw" class="portrait-img" /></div>
             </div>
             <div class="about-text">
                 <Heading as="h1" text="a little about me" />

@@ -20,42 +20,10 @@ onObjectText: "SMALL CHAIR, TIGHT TOLERANCES"
 # links to the project's own material, e.g.
 #   - { label: "cad files", href: "https://..." }
 #   - { label: "final report", href: "/reports/aluminum-chair.pdf" }
+hero:
+  src: "../../assets/projects/aluminum-chair.jpg"
+  alt: "The finished miniature aluminum chair with a milled cut-out chair back and four turned legs"
+  caption: "fig. 01 · the finished chair"
 links: []
 doodle: gear
 ---
-
-## Problem & requirements
-
-Make a miniature aluminum chair from 2D drawings: a CNC-milled chair back, plus a leg and seat machined by hand.
-
-| Requirement | Target | Achieved |
-| --- | --- | --- |
-| Manual-part tolerance | ±0.01 in | ±0.01 in |
-| Chair-back dimensions | per drawing | verified against design intent |
-
-## Design process
-
-I applied DFM to the chair back, adjusting internal radii so a 3-axis CNC could actually cut the part. ‹Before/after radii and the tool that set them.›
-
-## Analysis
-
-I optimized tooling, feeds, and speeds in SolidCAM, which cut machining cycle time 65%. ‹Original vs. final cycle time, and which change saved the most.›
-
-## Build & manufacturing
-
-- **Chair back:** 3-axis toolpaths programmed in SolidCAM, CNC milled from aluminum.
-- **Leg and seat:** turned and milled from aluminum stock on a manual lathe and mill.
-
-‹Setup and in-progress photos with captions.›
-
-## Testing & results
-
-I checked every part against the drawings with calipers. When dimensions were off, I troubleshot and iterated the setups until they passed.
-
-- Cycle time down **65%**.
-- Manual parts held to **±0.01 in**.
-
-## Reflection
-
-- ‹What you'd change›
-- ‹What you learned about fixturing or setups›

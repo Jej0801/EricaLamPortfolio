@@ -22,31 +22,22 @@ onObjectText: "WHISKS LIKE YOU WOULD"
 # links to the project's own material, e.g.
 #   - { label: "cad files", href: "https://..." }
 #   - { label: "final report", href: "/reports/matcha-whisker.pdf" }
-links: []
+hero:
+  src: "../../assets/projects/matcha-whisker.jpg"
+  alt: "CAD render of the three-link arm with its whisk over a base with three cup wells"
+  caption: "fig. 01 · matcha whisker design"
+video:
+  src: "/videos/matcha-whisker.mp4"
+  start: 9
+  caption: "live demo · the arm moves cup to cup and whisks each bowl"
+links:
+  - { label: "view demo", href: "#demo" }
+  - { label: "view presentation", href: "#slides" }
+deck:
+  video: "/videos/matcha-presentation.mp4"
+  poster: "/slides/matcha-whisker/01.jpg"
+  # end of each slide's morph + builds in the exported video (seconds)
+  stops: [5.4, 10.1, 12.5, 16.6, 20, 26.4, 33, 38.2, 43.2, 48, 71.3, 76, 81.2, 86.2, 90.7, 94.7, 98.4, 102.1, 105.8, 109.9, 113.7, 117.5, 121.5, 126.5, 131, 134]
+  caption: "final presentation"
 doodle: star
 ---
-
-## Problem & requirements
-
-Whisking matcha by hand takes a specific, repetitive motion. The goal was a portable, coffee-machine-sized device that automates it and matches manual quality.
-
-## Design process
-
-I chose a three-link mechanism to reproduce the whisking motion and designed the components and an aesthetic enclosure in SolidWorks, aiming for structural stability and efficient motion. ‹Other concepts considered.›
-
-## Analysis
-
-‹Link lengths, motor sizing, or motion study.›
-
-## Build & manufacturing
-
-I built low-fidelity prototypes from laser-cut acrylic and 3D-printed joints. Assembly was 50% faster than manual. ‹Say what was compared.›
-
-## Testing & results
-
-I validated the design through 30 user tests across 3 iterations, until it consistently matched manual whisking quality.
-
-## Reflection
-
-- ‹What you'd change›
-- ‹What you learned from user testing›

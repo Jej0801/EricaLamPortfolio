@@ -3,7 +3,7 @@ title: Medical Device Test Fixture
 summary: "Precision 1-DOF fixture that aligns and locks two ultrathin wires for joining, with zero moving parts, cutting manual effort 50% and production time 25%."
 order: 2
 date: "Summer 2026"
-duration: "Jun – Aug 2026"
+duration: "June 2026 – August 2026"
 role: "Mechanical Engineering Intern, Cerebrova KP Medical"
 roleShort: "intern"
 team: "‹team size›"

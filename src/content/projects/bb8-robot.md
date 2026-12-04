@@ -3,7 +3,7 @@ title: BB-8 Autonomous Robot
 summary: "Internal arm for a spherical robot: 3 servo-driven axes, magnetically coupled to the head, made 14% lighter through FEA at a 2.0 factor of safety."
 order: 3
 date: "2025 – 2026"
-duration: "Oct 2025 – Jun 2026"
+duration: "October 2025 – June 2026"
 role: "Internal arm team"
 roleShort: "internal arm"
 team: "Internal arm sub-team, within 3 cross-functional sub-teams"

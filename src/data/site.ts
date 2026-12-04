@@ -2,13 +2,13 @@
 export const site = {
     name: 'Erica Lam',
     // One-line identity shown under the name on every page.
-    identity: 'Mechanical engineering student at UCLA. Medical devices, product design, and manufacturing.',
+    identity: 'Mechanical engineering student at UCLA. Medical devices, product design, and sustainability.',
     description: 'Mechanical engineering portfolio of Erica Lam, UCLA: medical device test fixtures, FEA, CNC machining, and product design.',
     email: 'ericalam06@g.ucla.edu',
     linkedin: 'https://www.linkedin.com/in/ericalam06',
     linkedinLabel: 'linkedin.com/in/ericalam06',
     location: 'Los Angeles, CA',
-    // Drop the latest PDF at public/resume.pdf; every "résumé" link points here.
+    // Drop the latest PDF at public/resume.pdf; every "resume" link points here.
     resume: 'resume.pdf',
 };
 

@@ -3,9 +3,9 @@ title: Robotic Matcha Whisker
 summary: "Countertop three-link robotic arm that whisks matcha, matching manual quality across 30 user tests after 3 design iterations."
 order: 5
 date: "Fall 2024"
-duration: "Oct – Nov 2024"
-role: "‹role›"
-roleShort: "‹role›"
+duration: "October 2024 – November 2024"
+role: "Personal project"
+roleShort: "personal project"
 team: "‹team size›"
 ownership:
   - "Consumer product concept: a portable, coffee-machine-sized robotic arm"

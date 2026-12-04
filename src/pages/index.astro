@@ -32,8 +32,8 @@ const petalTxt = petalGrid.map((r) => r.join('').replace(/\s+$/, '')).join('\n')
             <svg class="doodle sticker s-star" aria-hidden="true"><use href="#d-star-swirl"/></svg>
             <svg class="doodle sticker s-spark" aria-hidden="true"><use href="#d-sparkle"/></svg>
             <div class="hero-text" data-hero-text>
-                <h1 id="hero-name" class="hero-name">erica la<span class="tint">m</span></h1>
-                <p class="lead hero-tagline"><span class="tagline-line">mechanical engineering at ucla.</span><span class="tagline-line">medical devices, product design, and manufacturing.</span></p>
+                <h1 id="hero-name" class="hero-name">erica lam</h1>
+                <p class="lead hero-tagline"><span class="tagline-line">Driven by curiosity, creativity, and a love for building things that work ⋆˚꩜｡</span><span class="tagline-line">Interested in medical devices, product design, and sustainability.</span></p>
                 <div class="hero-actions">
                     <Button href="#work">see work →</Button>
                     <Button href="#contact" variant="outline">say hi</Button>
@@ -61,12 +61,12 @@ const petalTxt = petalGrid.map((r) => r.join('').replace(/\s+$/, '')).join('\n')
                 <div class="about-text">
                     <Heading text="a little about me" />
                     <p class="lead" data-reveal>I'm a mechanical engineering student at UCLA and a Regents Scholar.</p>
-                    <p data-reveal>I've designed test fixtures and run process DOEs for a medical device company, cut a robot arm's mass with FEA, and machined aluminum parts to ±0.01 in. I'm looking for internships in medical devices, product design, and manufacturing.</p>
+                    <p data-reveal>I am passionate about creating things that matter. Whether I’m leading rapid prototyping and hardware integration at a medical device company or building a 3-link robotic matcha whisker from scratch, I love bringing mechanical ideas to life.</p>
                     <ul class="facts" data-reveal>
                         <li class="tag">based in — los angeles</li>
                         <li class="tag">currently — ucla, class of 2028</li>
                     </ul>
-                    <p data-reveal><a class="text-link" href={url('/about')}>more ✿</a></p>
+                    <p data-reveal><a class="text-link" href={url(site.resume)} target="_blank" rel="noopener">my resume ⋆🐾°</a></p>
                 </div>
             </div>
         </section>
@@ -94,12 +94,12 @@ const petalTxt = petalGrid.map((r) => r.join('').replace(/\s+$/, '')).join('\n')
             <div class="contact-inner">
                 <Heading text="let's talk" />
                 <svg class="doodle contact-bow" aria-hidden="true"><use href="#d-bow"/></svg>
-                <p data-reveal>I'm looking for internships in medical devices, product design, and manufacturing. Email is the fastest way to reach me.</p>
+                <p data-reveal>I'm looking for internships in medical devices, product design, and sustainability. Email is the fastest way to reach me.</p>
                 <a class="contact-email" href={`mailto:${site.email}`} data-reveal>{site.email}</a>
                 <p class="contact-socials label" data-reveal>
                     <a class="text-link" href={site.linkedin}>linkedin</a>
                     <span aria-hidden="true">·</span>
-                    <a class="text-link" href={url(site.resume)} target="_blank" rel="noopener">résumé</a>
+                    <a class="text-link" href={url(site.resume)} target="_blank" rel="noopener">resume</a>
                     <span aria-hidden="true">·</span>
                     <button type="button" class="text-link copy" data-copy={site.email} data-note="copy-note">copy email</button>
                 </p>

@@ -142,7 +142,7 @@ if (cursor && matchMedia('(pointer: fine)').matches) {
 document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
         const note = document.getElementById(btn.dataset.note || '');
-        try { await navigator.clipboard.writeText(btn.dataset.copy!); if (note) note.textContent = 'copied ✿'; }
+        try { await navigator.clipboard.writeText(btn.dataset.copy!); if (note) note.textContent = 'copied ฅᨐฅ'; }
         catch { if (note) note.textContent = btn.dataset.copy!; }
         setTimeout(() => { if (note) note.textContent = ''; }, 1600);
     });

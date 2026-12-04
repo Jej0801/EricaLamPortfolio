@@ -9,14 +9,14 @@ const links = [
     { href: anchor('about'), label: 'about', id: 'about' },
     { href: anchor('work'), label: 'work', id: 'work' },
     { href: anchor('contact'), label: 'contact', id: 'contact' },
-    { href: url(site.resume), label: 'résumé', id: '', external: true },
+    { href: url(site.resume), label: 'resume', id: '', external: true },
 ];
 ---
 <header class="nav" data-nav>
     <div class="nav-inner">
         <a class="nav-brand" href={url('/')}>
             <LilyMark height={36} />
-            <span>erica</span>
+            <span>erica lam</span>
         </a>
         <nav class="nav-links" aria-label="Main">
             {links.map((l) => <a href={l.href} data-section={l.id || undefined} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>{l.label}</a>)}

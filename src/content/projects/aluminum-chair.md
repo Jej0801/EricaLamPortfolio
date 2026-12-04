@@ -3,7 +3,7 @@ title: Miniature Aluminum Chair
 summary: "Miniature aluminum chair, CNC milled and manually machined to ±0.01 in, with SolidCAM toolpaths that cut machining cycle time 65%."
 order: 4
 date: "Fall 2026"
-duration: "Sep 2026 – present"
+duration: "September 2026 – present"
 role: "Machining project"
 ownership:
   - "3-axis CNC toolpaths in SolidCAM, plus tooling, feeds, and speeds"

@@ -3,7 +3,7 @@ title: Automated Core Wire Notching Device
 summary: "Benchtop grinding fixture that notches medical core wire at 0.0008 in (20 µm) per step, with self-homing, automated passes, and 4 safety interlocks."
 order: 1
 date: "Summer 2026"
-duration: "Jun 2026 – Aug 2026"
+duration: "June 2026 – August 2026"
 role: "Intern, Cerebrova KP Medical"
 roleShort: "intern"
 team: "‹team size›"
@@ -25,7 +25,5 @@ hero:
   src: "../../assets/projects/core-wire-enclosure.png"
   alt: "SolidWorks render of the device enclosure: a box with a clear front window, control holes on the lid and side vents"
   caption: "fig. 01 · enclosure cad, final iteration"
-links:
-  - { label: "view pcb files", href: "https://drive.google.com/drive/folders/1WKPhW3vCq63bgs19btPk4wG_9_rmY44O" }
 doodle: spring
 ---

@@ -1,4 +1,5 @@
 ---
+import { charmFor } from '../../data/charms';
 import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
@@ -20,7 +21,6 @@ const p = project.data;
 const { Content, headings } = await render(project);
 const sections = headings.filter((h) => h.depth === 2);
 const og = p.hero ? (await getImage({ src: p.hero.src, width: 1200, height: 630, fit: 'cover', format: 'png' })).src : undefined;
-const statusLabel = { 'in progress': 'in progress', prototype: 'prototype', tested: 'tested', shipped: 'shipped' }[p.status];
 const words = p.title.toLowerCase().split(' ');
 const last = words.pop();
 const href = (h: string) => (h.startsWith('http') || h.startsWith('#') ? h : url(h));
@@ -32,7 +32,7 @@ const external = (h: string) => h.startsWith('http');
 
         <!-- 1. Title + one-line outcome -->
         <header class="project-head">
-            <h1 class="project-title heading">{words.join(' ')} <span class="hl">{last}</span><span class="fl" aria-hidden="true">✿</span></h1>
+            <h1 class="project-title heading">{words.join(' ')} <span class="hl">{last}</span><span class="fl" aria-hidden="true">{charmFor(p.title)}</span></h1>
             <p class="lead project-summary">{p.summary}</p>
             {p.results.length > 0 && (
                 <dl class="results">
@@ -64,9 +64,7 @@ const external = (h: string) => h.startsWith('http');
                 <Washi color="sage" variant={1} rot={-6} style="top:-12px; left:-14px;" />
                 <dl class="facts-list">
                     <dt class="label">role</dt><dd>{p.role}</dd>
-                    <dt class="label">team</dt><dd>{p.team}</dd>
-                    <dt class="label">when</dt><dd>{p.date} · {p.duration}</dd>
-                    <dt class="label">status</dt><dd>{statusLabel}</dd>
+                    <dt class="label">when</dt><dd>{p.duration}</dd>
                     <dt class="label">tools</dt><dd>{p.tools.join(' · ')}</dd>
                 </dl>
                 {p.links.length > 0 && (

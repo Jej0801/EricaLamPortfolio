@@ -1,6 +1,7 @@
 ---
-// Lowercase Geist 300 heading; the final word is tinted --blush-deep at weight 200, followed by ✿.
+// Lowercase Geist 300 heading; the final word is tinted --blush-deep at weight 200, followed by a charm (data/charms.ts).
 // Letters are wrapped so they can fade up on first view (screen readers get the plain aria-label).
+import { charmFor } from '../data/charms';
 interface Props { text: string; as?: 'h1' | 'h2' | 'h3'; id?: string; class?: string }
 const { text, as: Tag = 'h2', id, class: cls } = Astro.props;
 const words = text.toLowerCase().trim().split(/\s+/);
@@ -12,5 +13,5 @@ const headWords = words.map(toWord);
 const lastWord = toWord(last);
 ---
 <Tag class:list={['heading', cls]} id={id} aria-label={text.toLowerCase()} data-heading>
-    <span aria-hidden="true">{headWords.map((w) => <><span class="word">{w.map((l) => <span class="ltr" style={`--i:${l.i}`}>{l.ch}</span>)}</span>{' '}</>)}<span class="word hl">{lastWord.map((l) => <span class="ltr" style={`--i:${l.i}`}>{l.ch}</span>)}<span class="fl">✿</span></span></span>
+    <span aria-hidden="true">{headWords.map((w) => <><span class="word">{w.map((l) => <span class="ltr" style={`--i:${l.i}`}>{l.ch}</span>)}</span>{' '}</>)}<span class="word hl">{lastWord.map((l) => <span class="ltr" style={`--i:${l.i}`}>{l.ch}</span>)}<span class="fl">{charmFor(text)}</span></span></span>
 </Tag>

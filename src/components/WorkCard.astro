@@ -20,7 +20,7 @@ const year = (p.date.match(/\d{4}/g) ?? [p.date]).pop();
     <Washi color={tape} variant={((index % 3) + 1) as 1 | 2 | 3} rot={index % 2 ? 3 : -4} style="top:2px; left:42%;" />
     <div class="work-media" style={`view-transition-name: media-${project.id}`}>
         {p.hero ? (
-            <Image src={p.hero.src} alt={p.hero.alt} widths={[480, 960]} sizes={featured ? '(min-width: 1024px) 31vw, 92vw' : '(min-width: 1024px) 30vw, 92vw'} />
+            <Image src={p.hero.src} alt={p.hero.alt} widths={[480, 960]} sizes={featured ? '(min-width: 1024px) 31vw, 92vw' : '(min-width: 1024px) 30vw, 92vw'} loading="eager" decoding="async" />
         ) : (
             <div class:list={['work-plate', paper]} aria-hidden="true">
                 {lead && <span class="plate-value">{lead.value}<span class="plate-unit">{lead.unit}</span></span>}

@@ -111,6 +111,8 @@ const petalTxt = petalGrid.map((r) => r.join('').replace(/\s+$/, '')).join('\n')
     <script>
         const text = document.querySelector<HTMLElement>('[data-hero-text]');
         const show = () => text?.classList.add('shown');
+        // phones: show the text straight away while the vine still grows and blooms beside it
+        if (matchMedia('(max-width: 767px)').matches) requestAnimationFrame(show);
         // the art leads; the text follows once the lily starts to bloom…
         document.addEventListener('garden:text', show);
         // …but never makes anyone wait: any interaction shows it straight away

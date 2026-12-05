@@ -550,3 +550,14 @@ figcaption.label { margin-top: var(--s-3); text-transform: none; letter-spacing:
     html:not(.js) * { animation: none !important; transition: none !important; }
     @view-transition { navigation: none; }
 }
+
+/* phones: compact work cards (shorter picture, tighter text) so a card is about half a screen */
+@media (max-width: 767px) {
+    .work-grid { gap: var(--s-5); }
+    .work-media { aspect-ratio: 16 / 9; }
+    .work-body { padding: var(--s-4); gap: var(--s-1); }
+    .work-title { font-size: var(--fs-base); }
+    .work-desc { font-size: var(--fs-sm); line-height: 1.5; }
+    .work-card .tags { margin-top: var(--s-1); }
+    .work-card .tag { font-size: var(--fs-xs); padding: 2px var(--s-2); }
+}
